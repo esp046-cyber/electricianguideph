@@ -1,0 +1,3455 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabay sa Pag-aayos ng Kuryente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            padding: 1%;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+            color: white;
+            padding: 12px 1%;
+            text-align: center;
+            border-bottom: 3px solid #cc5500;
+        }
+        
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 11px;
+            margin-top: 4px;
+            opacity: 0.95;
+        }
+        
+        .nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            overflow-x: auto;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 10px 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            color: #495057;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .nav-btn:hover {
+            background: #e9ecef;
+            color: #ff6b00;
+        }
+        
+        .nav-btn.active {
+            background: white;
+            color: #ff6b00;
+            border-bottom-color: #ff6b00;
+        }
+        
+        .content {
+            padding: 1%;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .card {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-left: 4px solid #ff6b00;
+            border-radius: 6px;
+            padding: 12px 1%;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 3px 12px rgba(255,107,0,0.2);
+            border-left-width: 6px;
+        }
+        
+        .card h3 {
+            font-size: 14px;
+            color: #ff6b00;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3::before {
+            content: "⚡";
+            margin-right: 6px;
+            font-size: 16px;
+        }
+        
+        .card p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            border-color: #ffc107;
+        }
+        
+        .warning h3 {
+            color: #856404;
+        }
+        
+        .warning h3::before {
+            content: "⚠️";
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 8px 1%;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+        
+        .steps ol {
+            margin-left: 18px;
+            font-size: 12px;
+        }
+        
+        .steps li {
+            margin: 4px 0;
+            line-height: 1.4;
+        }
+        
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        
+        .tool-badge {
+            background: #e7f3ff;
+            color: #0056b3;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .emergency {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            border-radius: 6px;
+            padding: 12px 1%;
+            margin-bottom: 12px;
+        }
+        
+        .emergency h3 {
+            color: #721c24;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        
+        .emergency p {
+            font-size: 12px;
+            color: #721c24;
+        }
+        
+        .calc-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            padding: 12px 1%;
+            margin-bottom: 10px;
+        }
+        
+        .calc-input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        .calc-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        
+        .calc-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .result-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 4px;
+            padding: 10px 1%;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #155724;
+        }
+        
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+        
+        .price-table th {
+            background: #ff6b00;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            font-size: 11px;
+        }
+        
+        .price-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .price-table tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Gabay sa Pag-aayos ng Kuryente</h1>
+            <p>Para sa mga Electrician at Homeowner</p>
+        </div>
+        
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection(0)">Basic</button>
+            <button class="nav-btn" onclick="showSection(1)">Sockets</button>
+            <button class="nav-btn" onclick="showSection(2)">Ilaw</button>
+            <button class="nav-btn" onclick="showSection(3)">Breaker</button>
+            <button class="nav-btn" onclick="showSection(4)">Tools</button>
+            <button class="nav-btn" onclick="showSection(5)">Tips</button>
+            <button class="nav-btn" onclick="showSection(6)">Wiring</button>
+            <button class="nav-btn" onclick="showSection(7)">Emergency</button>
+            <button class="nav-btn" onclick="showSection(8)">Calculator</button>
+            <button class="nav-btn" onclick="showSection(9)">Materials</button>
+            <button class="nav-btn" onclick="showSection(10)">Conversion</button>
+            <button class="nav-btn" onclick="showSection(11)">Glossary</button>
+            <button class="nav-btn" onclick="showSection(12)">Appliances</button>
+            <button class="nav-btn" onclick="showSection(13)">Checklist</button>
+            <button class="nav-btn" onclick="showSection(14)">Shortcuts</button>
+            <button class="nav-btn" onclick="showSection(15)">Symbols</button>
+            <button class="nav-btn" onclick="showSection(16)">FAQ</button>
+            <button class="nav-btn" onclick="showSection(17)">Codes</button>
+            <button class="nav-btn" onclick="showSection(18)">Energy Tips</button>
+            <button class="nav-btn" onclick="showSection(19)">Common Jobs</button>
+        </div>
+        
+        <div class="content">
+            <!-- Basic Section -->
+            <div class="section active">
+                <div class="emergency">
+                    <h3>⚠️ MAHALAGANG BABALA</h3>
+                    <p>Patayin palagi ang main breaker bago mag-ayos. Huwag gumamit ng basang kamay. Kung hindi sigurado, tumawag ng lisensyadong electrician!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Paano Magpatay ng Kuryente</h3>
+                    <p>Una at pinakamahalagang hakbang sa anumang electrical work:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Pumunta sa breaker box (panel board)</li>
+                            <li>Hanapin ang main breaker (pinakamalaki)</li>
+                            <li>I-off ang main switch pababa</li>
+                            <li>I-test kung patay na gamit ang tester o ilaw</li>
+                            <li>Mag-lockout/tagout kung maaari</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Electrical Safety Basics</h3>
+                    <p>Mga basic na safety rules na dapat sundin:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Laging gumamit ng insulated tools</li>
+                            <li>Suotin ang rubber shoes o safety boots</li>
+                            <li>Huwag magtrabaho mag-isa sa mataas na voltage</li>
+                            <li>Tandaan: Brown/Red = Live, Blue = Neutral, Green/Yellow = Ground</li>
+                            <li>Double-check lahat bago i-on ang kuryente</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Mga Dapat Iwasan</h3>
+                    <p>Huwag gawing ito para sa iyong kaligtasan:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Huwag mag-ayos ng basa o umuulan</li>
+                            <li>Huwag gumamit ng sirang tools</li>
+                            <li>Huwag mag-overload ng sockets</li>
+                            <li>Huwag gumamit ng substandard na materyales</li>
+                            <li>Huwag mag-shortcut sa safety procedures</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Outlets/Sockets Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Pag-aayos ng Sirang Outlet</h3>
+                    <p>Kapag walang kuryente ang socket o nag-spark:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Patayin ang breaker ng specific outlet</li>
+                            <li>I-test gamit ang voltage tester - dapat walang reading</li>
+                            <li>Alisin ang cover plate gamit ang screwdriver</li>
+                            <li>Tanggalin ang socket sa outlet box</li>
+                            <li>Suriin ang mga wire connections - baka loose o nasunog</li>
+                            <li>Palitan ang sirang socket kung kinakailangan</li>
+                            <li>I-secure ang mga wires: Live (Brown/Red) sa L, Neutral (Blue) sa N, Ground (Green) sa G</li>
+                            <li>I-balik ang socket at cover plate</li>
+                            <li>I-on ang breaker at i-test</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Pag-install ng Bagong Outlet</h3>
+                    <p>Para sa pagdagdag ng bagong socket:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Mag-plano ng location - may daanan ba ng wire?</li>
+                            <li>Mag-butas para sa outlet box</li>
+                            <li>Mag-run ng wire mula sa existing outlet o breaker</li>
+                            <li>Gumamit ng 2.0mm² wire para sa normal outlets</li>
+                            <li>I-install ang outlet box</li>
+                            <li>I-connect ang wires sa socket</li>
+                            <li>I-mount at i-test bago isara</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Common na Problema sa Outlets</h3>
+                    <p><strong>Problema:</strong> Init ang outlet</p>
+                    <p><strong>Solusyon:</strong> Loose connection o overload - patayin agad at ayusin</p>
+                    <p style="margin-top:8px"><strong>Problema:</strong> Nag-spark kapag nag-plug</p>
+                    <p><strong>Solusyon:</strong> Normal light spark OK, pero malakas na spark = palitan na</p>
+                </div>
+            </div>
+            
+            <!-- Lights Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Ayusin ang Hindi Gumaganang Ilaw</h3>
+                    <p>Troubleshooting steps para sa sirang ilaw:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Subukan muna ang bulb sa ibang socket</li>
+                            <li>Kung gumagana = problema sa fixture o wiring</li>
+                            <li>Patayin ang breaker</li>
+                            <li>Alisin ang fixture mula sa kisame/wall</li>
+                            <li>Suriin ang wire connections sa loob</li>
+                            <li>I-check kung may nasunog o loose wires</li>
+                            <li>Ayusin o palitan ang fixture kung sira</li>
+                            <li>I-reinstall at i-test</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Pag-install ng Ceiling Light</h3>
+                    <p>Para sa bagong kisame o wall light:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Tandaan: Brown/Red = Live, Blue = Neutral</li>
+                            <li>I-attach ang mounting bracket sa kisame</li>
+                            <li>I-connect ang fixture wires sa ceiling wires (Live sa Live, Neutral sa Neutral)</li>
+                            <li>Gumamit ng wire nuts o proper connectors</li>
+                            <li>I-tape ang connections para sa extra security</li>
+                            <li>I-mount ang fixture sa bracket</li>
+                            <li>I-install ang bulb at shade</li>
+                            <li>I-on at i-test ang switch</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Fluorescent Light Repair</h3>
+                    <p>Para sa flickering o hindi nag-start na fluorescent:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Karamihan sa problema: starter o ballast</li>
+                            <li>I-replace muna ang starter (mura lang)</li>
+                            <li>Kung patuloy = palitan ang fluorescent tube</li>
+                            <li>Kung ayaw pa rin = ballast na ang problema</li>
+                            <li>Pag palit ng ballast: patayin breaker, disconnect old, install new with same wiring</li>
+                            <li>O mas mabuti: mag-upgrade na sa LED tube</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Two-Way Switch Installation</h3>
+                    <p>Para sa ilaw na may dalawang switch (sa baba at taas ng hagdan):</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Kailangan: 2 two-way switches at 3-core wire</li>
+                            <li>Common terminal ng switch 1: Live wire galing breaker</li>
+                            <li>L1 at L2: i-connect sa L1 at L2 ng switch 2</li>
+                            <li>Common ng switch 2: papunta sa ilaw</li>
+                            <li>Neutral: direct sa ilaw</li>
+                            <li>Test: dapat mag-on/off sa kahit alin sa dalawang switch</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Circuit Breaker Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Bakit Nag-trip ang Breaker</h3>
+                    <p>Common reasons kung bakit nag-off ang breaker:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Overload:</strong> Sobrang dami ng appliances naka-plug</li>
+                            <li><strong>Short Circuit:</strong> Magkadikit ang live at neutral wire</li>
+                            <li><strong>Ground Fault:</strong> May kuryente na pumasok sa ground</li>
+                            <li><strong>Faulty Breaker:</strong> Sira na mismo ang breaker</li>
+                            <li><strong>Damaged Appliance:</strong> Ang sirang appliance ang dahilan</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Paano Ayusin ang Nag-trip na Breaker</h3>
+                    <p>Step-by-step troubleshooting:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Huwag i-on agad ang breaker</li>
+                            <li>I-unplug lahat ng appliances sa circuit na yun</li>
+                            <li>I-check kung may visible damage sa outlets/wires</li>
+                            <li>I-on ang breaker - kung nag-trip agad = wiring problem</li>
+                            <li>Kung hindi nag-trip, mag-plug ng appliances isa-isa</li>
+                            <li>Kung nag-trip = yung huling na-plug ang problema</li>
+                            <li>Kung patuloy na nag-trip: tumawag ng electrician</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Pagpalit ng Breaker</h3>
+                    <p>Para sa sirang circuit breaker:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>BABALA:</strong> Delikado ito! Patayin ang main breaker</li>
+                            <li>Gumamit ng insulated tools at rubber gloves</li>
+                            <li>Tandaan ang wire connections sa lumang breaker</li>
+                            <li>Kumuha ng picture para sa reference</li>
+                            <li>Tanggalin ang wires mula sa breaker</li>
+                            <li>I-clip out ang luma, i-clip in ang bagong breaker</li>
+                            <li>I-reconnect ang wires (same position)</li>
+                            <li>I-on ang main, test ang bagong breaker</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Mga Tandaan sa Breaker Work</h3>
+                    <p>Mahalagang safety reminders:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Main breaker work = tumawag ng licensed electrician</li>
+                            <li>Huwag gumamit ng mas mataas na amperage breaker</li>
+                            <li>Siguruhing tugma ang breaker sa wire gauge</li>
+                            <li>Huwag i-force ang breaker kung nag-trip</li>
+                            <li>Palitan agad ang breaker na madalas mag-trip</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tools Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Basic Electrician Tools</h3>
+                    <p>Mga kailangang tools para sa basic electrical work:</p>
+                    <div class="tool-list">
+                        <span class="tool-badge">Voltage Tester</span>
+                        <span class="tool-badge">Multimeter</span>
+                        <span class="tool-badge">Flat Screwdriver</span>
+                        <span class="tool-badge">Phillips Screwdriver</span>
+                        <span class="tool-badge">Wire Stripper</span>
+                        <span class="tool-badge">Long Nose Pliers</span>
+                        <span class="tool-badge">Side Cutting Pliers</span>
+                        <span class="tool-badge">Lineman's Pliers</span>
+                        <span class="tool-badge">Electrical Tape</span>
+                        <span class="tool-badge">Wire Nuts</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Paggamit ng Voltage Tester</h3>
+                    <p>Pinakamahalagang tool para sa safety:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>I-test muna sa alam mong live outlet (para siguradong gumagana)</li>
+                            <li>Sa wire/outlet na ite-test: ilagay ang tip</li>
+                            <li>Kung may light o beep = may kuryente (DELIKADO)</li>
+                            <li>Kung walang signal = safe to work</li>
+                            <li>Test ulit pagkatapos para double-check</li>
+                            <li>Never trust na "sure off" - laging mag-test</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Paggamit ng Multimeter</h3>
+                    <p>Para sa mas detalyadong testing:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Voltage Test:</strong> Setting = ACV (220-250V sa Pilipinas)</li>
+                            <li><strong>Continuity Test:</strong> Setting = ohms/continuity symbol</li>
+                            <li><strong>Resistance Test:</strong> Setting = ohms, para test ng wires/components</li>
+                            <li>Red probe = positive/live, Black probe = negative/neutral</li>
+                            <li>Huwag i-test ang voltage sa resistance mode!</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Wire Stripping Technique</h3>
+                    <p>Proper way ng pag-alis ng insulation:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Piliin ang tamang hole size sa wire stripper</li>
+                            <li>I-clamp ang stripper sa wire (3/4 inch mula sa dulo)</li>
+                            <li>I-rotate ng kaunti habang naka-grip</li>
+                            <li>I-pull off ang insulation</li>
+                            <li>Dapat walang gasgas sa copper wire</li>
+                            <li>Kung may gasgas = cut at ulitin</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tips Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Wire Gauge Guide</h3>
+                    <p>Tamang wire size para sa iba't ibang load:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>1.5mm² (14 AWG):</strong> Ilaw lang - max 10A</li>
+                            <li><strong>2.0mm² (12 AWG):</strong> Regular outlets - max 16A</li>
+                            <li><strong>3.5mm² (10 AWG):</strong> Aircon, washing machine - max 20A</li>
+                            <li><strong>5.5mm² (8 AWG):</strong> Heavy appliances - max 30A</li>
+                            <li><strong>8.0mm² at pataas:</strong> Main line, industrial use</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px">Golden rule: Mas malaki ang wire, mas safe. Huwag mag-undersize!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Color Coding ng Wires</h3>
+                    <p>Standard colors sa Pilipinas (pero laging i-verify!):</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Brown o Red:</strong> Live/Hot wire - may kuryente</li>
+                            <li><strong>Blue:</strong> Neutral - return wire</li>
+                            <li><strong>Green/Yellow striped:</strong> Ground/Earth wire</li>
+                            <li><strong>Black:</strong> Minsan ginagamit as live sa lumang installation</li>
+                            <li><strong>IMPORTANTE:</strong> Laging i-test, huwag umasa sa color lang</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Load Calculation Tips</h3>
+                    <p>Para malaman kung magkasya sa isang circuit:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Formula: Watts = Volts x Amps (220V sa Pilipinas)</li>
+                            <li>16A breaker = max 3,520 watts (pero 80% lang ang safe = 2,800W)</li>
+                            <li>Aircon 1.0HP = around 746W (pero startup surge mas mataas)</li>
+                            <li>Ref = 150-200W, TV = 80-200W, Ilaw LED = 5-15W</li>
+                            <li>Huwag mag-max ng circuit - 80% rule para safe</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Common Appliance Requirements</h3>
+                    <p>Electrical requirements ng usual appliances:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Aircon:</strong> Dedicated circuit, 20A breaker min, 3.5mm² wire</li>
+                            <li><strong>Ref:</strong> Pwede shared circuit pero may dedicated outlet</li>
+                            <li><strong>Washing Machine:</strong> 16A-20A breaker, may ground</li>
+                            <li><strong>Electric Fan:</strong> 5A, pwedeng shared sa ilaw</li>
+                            <li><strong>Rice Cooker:</strong> 8-10A, pwede sa normal outlet</li>
+                            <li><strong>Microwave:</strong> 10-15A, dedicated outlet recommended</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Red Flags - Tumawag ng Pro</h3>
+                    <p>Mga sitwasyon na kailangan ng licensed electrician:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Main panel work o service entrance</li>
+                            <li>Rewiring ng buong bahay</li>
+                            <li>Nag-trip ang breaker pero walang dahilan</li>
+                            <li>May burning smell o nakita mong nasunog na wires</li>
+                            <li>May electric shock sa appliances o fixtures</li>
+                            <li>Fluctuating voltage o brownouts</li>
+                            <li>Permit requirements ng city/municipality</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Maintenance Tips</h3>
+                    <p>Para maiwasan ang problema:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>I-test ang breakers every 6 months (i-off/on)</li>
+                            <li>I-check ang outlets kung may init o discoloration</li>
+                            <li>Palitan ang lumang outlets na loose na</li>
+                            <li>I-tighten ang wire connections yearly</li>
+                            <li>Linisin ang breaker panel (patayin main muna)</li>
+                            <li>I-inspect ang extension cords - palitan kung sira</li>
+                            <li>Huwag mag-overload ng outlets</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wiring Diagrams Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Single Switch - Single Light</h3>
+                    <p>Pinakasimpleng wiring setup:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Mula sa breaker:</strong> Live wire (Brown/Red) → Switch</li>
+                            <li><strong>Mula sa switch:</strong> Switched live → Light fixture</li>
+                            <li><strong>Neutral wire (Blue):</strong> Direct sa light fixture (hindi dumadaan sa switch)</li>
+                            <li><strong>Ground (Green/Yellow):</strong> Connect sa metal parts ng fixture</li>
+                            <li><strong>Diagram:</strong> Breaker → Live → Switch → Light, Breaker → Neutral → Light</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Multiple Lights, Single Switch</h3>
+                    <p>Paano mag-control ng maraming ilaw sa isang switch:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Parallel connection:</strong> Lahat ng ilaw ay parallel na konektado</li>
+                            <li>Live mula sa switch → papunta sa bawat light</li>
+                            <li>Neutral → direct sa lahat ng lights</li>
+                            <li>Ground → bawat metal fixture</li>
+                            <li><strong>Advantage:</strong> Isa lang mag-sira, ang iba gumagana pa rin</li>
+                            <li><strong>Note:</strong> Sum ng watts ng lahat dapat hindi lumampas sa circuit capacity</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Three-Way Switch (3 Locations)</h3>
+                    <p>Para sa ilaw na may tatlong switch locations:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Kailangan: 2 two-way switches + 1 intermediate switch</li>
+                            <li>Two-way switch sa both ends</li>
+                            <li>Intermediate switch sa gitna</li>
+                            <li>4-core wire between switches</li>
+                            <li>Intermediate switch: L1-L3, L2-L4 ang connections</li>
+                            <li>Pwede mag-on/off sa kahit alin sa tatlong location</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Socket Ring Circuit</h3>
+                    <p>Efficient way ng pag-wire ng multiple outlets:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Wire goes: Breaker → Socket 1 → Socket 2 → Socket 3 → back to breaker</li>
+                            <li>Gumamit ng 2.5mm² wire minimum</li>
+                            <li>20A breaker para sa ring circuit</li>
+                            <li>Max 8-10 outlets per ring</li>
+                            <li>Advantage: Mas efficient load distribution</li>
+                            <li>Kung may break sa isang point, may backup path pa</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Ceiling Fan with Light Wiring</h3>
+                    <p>Para sa ceiling fan na may built-in light:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Option 1 (Single switch):</strong> Fan at light sabay mag-on</li>
+                            <li><strong>Option 2 (Two switches):</strong> Separate control</li>
+                            <li>Fan wire (usually black/brown) → Switch 1</li>
+                            <li>Light wire (usually blue/white) → Switch 2</li>
+                            <li>Neutral (white/blue) → direct connection</li>
+                            <li>Ground → fan body at light fixture</li>
+                            <li>Use 3.5mm² wire for fan motor</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Wiring Mistakes na Dapat Iwasan</h3>
+                    <p>Common na mali sa pag-wire:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Mali:</strong> Neutral sa switch instead of live - DANGEROUS!</li>
+                            <li><strong>Mali:</strong> Walang ground connection - safety hazard</li>
+                            <li><strong>Mali:</strong> Wire splicing gamit lang ng tape - dapat wire nut + tape</li>
+                            <li><strong>Mali:</strong> Undersized wire - init at sunog ang resulta</li>
+                            <li><strong>Mali:</strong> Maraming wire sa iisang terminal - loose connection</li>
+                            <li><strong>Mali:</strong> Exposed copper (masyadong mahaba ang strip) - short circuit risk</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Emergency Procedures Section -->
+            <div class="section">
+                <div class="emergency">
+                    <h3>🚨 EMERGENCY HOTLINES</h3>
+                    <p><strong>MERALCO Emergency:</strong> 16211 (24/7)</p>
+                    <p><strong>Fire Emergency:</strong> 911 o (02) 8426-0219 (BFP)</p>
+                    <p><strong>Red Cross:</strong> 143 o (02) 8790-2300</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Electrical Fire - Ano ang Gagawin?</h3>
+                    <p>Immediate actions kung may sunog dahil sa kuryente:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>PRIORITY #1:</strong> Patayin ang main breaker AGAD</li>
+                            <li><strong>HUWAG:</strong> Gumamit ng tubig sa electrical fire!</li>
+                            <li>Gumamit ng Class C fire extinguisher (para sa electrical)</li>
+                            <li>Kung walang extinguisher: baking soda o fire blanket</li>
+                            <li>I-smother ang apoy, huwag mag-blow</li>
+                            <li>Evacuate kung hindi makontrol ang apoy</li>
+                            <li>Tumawag ng 911 o BFP</li>
+                            <li>Hintayin ang fire dept bago bumalik sa loob</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Electrical Shock - First Aid</h3>
+                    <p>Kung may natamaan ng kuryente:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>HUWAG hawakan ng bare hands!</strong> Ikaw din makukuryente</li>
+                            <li>Patayin ang power source AGAD (breaker/unplug)</li>
+                            <li>Kung hindi mapatay: Use dry wood/plastic para ilayo ang tao sa source</li>
+                            <li>Tawagan ang 911 o 143 (Red Cross)</li>
+                            <li>Check breathing at pulse</li>
+                            <li>Kung walang pulse: Start CPR (kung alam mo)</li>
+                            <li>Kung may burns: Cover with clean cloth, huwag lagyan ng ointment</li>
+                            <li>Keep victim warm at calm habang hinihintay ang tulong</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Power Outage Checklist</h3>
+                    <p>Ano ang i-check kung bigla nawalan ng kuryente:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Check kung buong area ba o bahay niyo lang</li>
+                            <li>Tingnan ang main breaker - naka-trip ba?</li>
+                            <li>Kung naka-trip: Huwag i-on agad, i-check muna</li>
+                            <li>Unplug lahat ng sensitive appliances (computer, TV, ref)</li>
+                            <li>Check kung may burning smell o smoke</li>
+                            <li>Kung buong area: Contact Meralco (16211)</li>
+                            <li>Kung sa inyo lang: Check individual breakers</li>
+                            <li>Kung ayaw pa rin: Tumawag ng electrician</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Mga Signs ng Electrical Hazard</h3>
+                    <p>Warning signs na may potential danger:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Burning smell</strong> kahit walang nasusunog - check outlets/wires ASAP</li>
+                            <li><strong>Buzzing sounds</strong> mula sa outlets o switches - loose connection</li>
+                            <li><strong>Flickering lights</strong> nang paulit-ulit - voltage problem</li>
+                            <li><strong>Warm/hot outlets</strong> - overload o loose wiring</li>
+                            <li><strong>Discolored outlets</strong> (brown/black marks) - arcing/sparking nangyari</li>
+                            <li><strong>Tingling sensation</strong> when touching appliances - grounding issue</li>
+                            <li><strong>Frequent breaker trips</strong> - circuit problem o overload</li>
+                            <li>Lahat ng ito: PATAYIN ang affected circuit at tumawag ng pro</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Brownout vs Blackout</h3>
+                    <p>Ano ang pagkakaiba at ano ang gagawin:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Brownout:</strong> Low voltage, lights dim, appliances weak</li>
+                            <li>Unplug sensitive electronics - masisirang motor dahil sa low voltage</li>
+                            <li>Huwag i-on ang aircon at ref hanggang bumalik ang normal voltage</li>
+                            <li><strong>Blackout:</strong> Complete power loss</li>
+                            <li>Unplug lahat to prevent surge damage pag bumalik kuryente</li>
+                            <li>Leave one light switch on para malaman kung bumalik na</li>
+                            <li>Pag bumalik: Mag-antay 5 minutes bago mag-plug ng appliances</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Storm Preparation - Electrical Safety</h3>
+                    <p>Bago dumating ang bagyo:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Check lahat ng outlets at switches - ayusin kung loose</li>
+                            <li>Prepare flashlights at extra batteries</li>
+                            <li>Charge lahat ng gadgets at power banks</li>
+                            <li>Alam kung nasaan ang main breaker</li>
+                            <li>Prepare emergency kit with candles (but away from electrical)</li>
+                            <li>Unplug valuable electronics kung malakas ang bagyo</li>
+                            <li>Keep electrician's number handy</li>
+                            <li>Pagkatapos ng bagyo: Check for water damage sa wiring bago i-on</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Calculator Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Ampere Calculator</h3>
+                    <p>I-compute ang ampere base sa watts at voltage:</p>
+                    <div class="calc-box">
+                        <label style="font-size:12px; font-weight:600;">Watts:</label>
+                        <input type="number" id="watts" class="calc-input" placeholder="Halimbawa: 1500">
+                        <label style="font-size:12px; font-weight:600;">Voltage (default 220V):</label>
+                        <input type="number" id="voltage" class="calc-input" value="220">
+                        <button class="calc-btn" onclick="calculateAmpere()">Calculate Ampere</button>
+                        <div id="ampResult" style="margin-top:10px; font-size:13px; font-weight:600; color:#ff6b00;"></div>
+                    </div>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Formula: Ampere = Watts ÷ Voltage</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Wire Size Calculator</h3>
+                    <p>Alamin ang tamang wire gauge base sa ampere:</p>
+                    <div class="calc-box">
+                        <label style="font-size:12px; font-weight:600;">Ampere Load:</label>
+                        <input type="number" id="ampLoad" class="calc-input" placeholder="Halimbawa: 15">
+                        <label style="font-size:12px; font-weight:600;">Wire Length (meters):</label>
+                        <input type="number" id="wireLength" class="calc-input" placeholder="Halimbawa: 20">
+                        <button class="calc-btn" onclick="calculateWireSize()">Suggest Wire Size</button>
+                        <div id="wireResult" style="margin-top:10px; font-size:13px; font-weight:600; color:#ff6b00;"></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Voltage Drop Calculator</h3>
+                    <p>I-check kung may significant voltage drop:</p>
+                    <div class="calc-box">
+                        <label style="font-size:12px; font-weight:600;">Current (Ampere):</label>
+                        <input type="number" id="current" class="calc-input" placeholder="Halimbawa: 10">
+                        <label style="font-size:12px; font-weight:600;">Distance (meters, one way):</label>
+                        <input type="number" id="distance" class="calc-input" placeholder="Halimbawa: 15">
+                        <label style="font-size:12px; font-weight:600;">Wire Size:</label>
+                        <select id="wireSize" class="calc-input">
+                            <option value="1.5">1.5mm²</option>
+                            <option value="2.0">2.0mm²</option>
+                            <option value="3.5">3.5mm²</option>
+                            <option value="5.5">5.5mm²</option>
+                            <option value="8.0">8.0mm²</option>
+                        </select>
+                        <button class="calc-btn" onclick="calculateVoltageDrop()">Calculate Drop</button>
+                        <div id="dropResult" style="margin-top:10px; font-size:13px; font-weight:600; color:#ff6b00;"></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Breaker Size Calculator</h3>
+                    <p>Kunin ang recommended breaker rating:</p>
+                    <div class="calc-box">
+                        <label style="font-size:12px; font-weight:600;">Total Watts ng Circuit:</label>
+                        <input type="number" id="totalWatts" class="calc-input" placeholder="Halimbawa: 2500">
+                        <button class="calc-btn" onclick="calculateBreaker()">Suggest Breaker</button>
+                        <div id="breakerResult" style="margin-top:10px; font-size:13px; font-weight:600; color:#ff6b00;"></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Electricity Cost Calculator</h3>
+                    <p>I-estimate ang monthly cost ng appliance:</p>
+                    <div class="calc-box">
+                        <label style="font-size:12px; font-weight:600;">Watts ng Appliance:</label>
+                        <input type="number" id="appWatts" class="calc-input" placeholder="Halimbawa: 1000">
+                        <label style="font-size:12px; font-weight:600;">Hours per Day:</label>
+                        <input type="number" id="hoursDay" class="calc-input" placeholder="Halimbawa: 8">
+                        <label style="font-size:12px; font-weight:600;">MERALCO Rate (₱/kWh):</label>
+                        <input type="number" id="rateKwh" class="calc-input" value="11.50" step="0.01">
+                        <button class="calc-btn" onclick="calculateCost()">Calculate Monthly Cost</button>
+                        <div id="costResult" style="margin-top:10px; font-size:13px; font-weight:600; color:#ff6b00;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Materials & Pricing Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Wire Prices (Approximate)</h3>
+                    <p>Average prices sa Metro Manila (per meter):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Wire Size</th>
+                            <th>THW/THHN</th>
+                            <th>Application</th>
+                        </tr>
+                        <tr>
+                            <td>1.5mm² (14 AWG)</td>
+                            <td>₱8-12</td>
+                            <td>Lights only</td>
+                        </tr>
+                        <tr>
+                            <td>2.0mm² (12 AWG)</td>
+                            <td>₱12-18</td>
+                            <td>Normal outlets</td>
+                        </tr>
+                        <tr>
+                            <td>3.5mm² (10 AWG)</td>
+                            <td>₱20-30</td>
+                            <td>Aircon, heavy load</td>
+                        </tr>
+                        <tr>
+                            <td>5.5mm² (8 AWG)</td>
+                            <td>₱35-50</td>
+                            <td>Main lines, sub-panel</td>
+                        </tr>
+                        <tr>
+                            <td>8.0mm²</td>
+                            <td>₱55-75</td>
+                            <td>Service entrance</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Note: Prices vary by brand and supplier. Updated Dec 2024.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Circuit Breaker Prices</h3>
+                    <p>Standard breaker prices (single pole):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Rating</th>
+                            <th>Price Range</th>
+                            <th>Common Use</th>
+                        </tr>
+                        <tr>
+                            <td>10A</td>
+                            <td>₱80-150</td>
+                            <td>Lights circuit</td>
+                        </tr>
+                        <tr>
+                            <td>16A</td>
+                            <td>₱90-180</td>
+                            <td>Regular outlets</td>
+                        </tr>
+                        <tr>
+                            <td>20A</td>
+                            <td>₱100-200</td>
+                            <td>Aircon, washing machine</td>
+                        </tr>
+                        <tr>
+                            <td>30A</td>
+                            <td>₱150-300</td>
+                            <td>Heavy appliances</td>
+                        </tr>
+                        <tr>
+                            <td>50A (2-pole)</td>
+                            <td>₱400-800</td>
+                            <td>Main breaker</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Premium brands (ABB, Schneider) mas mahal ~30-50%</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Common Materials Checklist</h3>
+                    <p>Typical items needed para sa basic installation:</p>
+                    <div class="tool-list">
+                        <span class="tool-badge">Outlets/Switches</span>
+                        <span class="tool-badge">Utility Box</span>
+                        <span class="tool-badge">Conduit (PVC/IMC)</span>
+                        <span class="tool-badge">Junction Box</span>
+                        <span class="tool-badge">Wire Connectors</span>
+                        <span class="tool-badge">Electrical Tape</span>
+                        <span class="tool-badge">Screws</span>
+                        <span class="tool-badge">Cable Ties</span>
+                        <span class="tool-badge">Outlet Covers</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Outlets & Switches Prices</h3>
+                    <p>Common electrical accessories:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Item</th>
+                            <th>Price Range</th>
+                        </tr>
+                        <tr>
+                            <td>Basic Outlet (2-gang)</td>
+                            <td>₱25-60</td>
+                        </tr>
+                        <tr>
+                            <td>Grounded Outlet</td>
+                            <td>₱40-100</td>
+                        </tr>
+                        <tr>
+                            <td>1-Gang Switch</td>
+                            <td>₱15-45</td>
+                        </tr>
+                        <tr>
+                            <td>2-Way Switch</td>
+                            <td>₱30-70</td>
+                        </tr>
+                        <tr>
+                            <td>Intermediate Switch</td>
+                            <td>₱80-150</td>
+                        </tr>
+                        <tr>
+                            <td>Utility Box (Gang Box)</td>
+                            <td>₱10-25</td>
+                        </tr>
+                        <tr>
+                            <td>Junction Box 4x4</td>
+                            <td>₱15-35</td>
+                        </tr>
+                        <tr>
+                            <td>Cover Plate</td>
+                            <td>₱10-30</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Conduit & Accessories</h3>
+                    <p>PVC pipes and fittings (per piece):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Item</th>
+                            <th>Price Range</th>
+                        </tr>
+                        <tr>
+                            <td>PVC Conduit 1/2" (3m)</td>
+                            <td>₱40-70</td>
+                        </tr>
+                        <tr>
+                            <td>PVC Conduit 3/4" (3m)</td>
+                            <td>₱60-100</td>
+                        </tr>
+                        <tr>
+                            <td>IMC/Flexible Conduit 1/2"</td>
+                            <td>₱80-120/meter</td>
+                        </tr>
+                        <tr>
+                            <td>Elbow 1/2"</td>
+                            <td>₱5-15</td>
+                        </tr>
+                        <tr>
+                            <td>Coupling 1/2"</td>
+                            <td>₱3-8</td>
+                        </tr>
+                        <tr>
+                            <td>Terminal Box</td>
+                            <td>₱8-20</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Brand Recommendations</h3>
+                    <p>Trusted brands para sa bawat category:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Wires:</strong> Philippine Electrical Corporation (PEC), Nakamura, Philflex</li>
+                            <li><strong>Breakers:</strong> ABB, Schneider Electric, Fuji Electric, Panasonic</li>
+                            <li><strong>Outlets/Switches:</strong> 3M, Omni, Panasonic, Royu</li>
+                            <li><strong>Conduits:</strong> Elephant, Upvc, Empire</li>
+                            <li><strong>Tools:</strong> Stanley, Ingco, Tactix, Tolsen</li>
+                            <li><strong>Testers:</strong> Fluke (premium), UNI-T, Mastech (budget-friendly)</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Tip: Huwag bumili ng napakamura - safety hazard. Invest sa quality materials.</p>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Mga Bawal Bilhin</h3>
+                    <p>Red flags sa pagbili ng materials:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Walang brand o manufacturer name</li>
+                            <li>Walang specification labels (wire gauge, voltage rating)</li>
+                            <li>Sobrang mura compared sa standard prices</li>
+                            <li>China-made na walang Philippine Standards certification</li>
+                            <li>Second-hand breakers o switches</li>
+                            <li>Expired o lumang stock na discolored</li>
+                            <li>Flexible wires para sa permanent installation (dapat solid wire)</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Where to Buy - Metro Manila</h3>
+                    <p>Reliable electrical supply shops:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Raon/Recto Area:</strong> Bulk prices, wholesale</li>
+                            <li><strong>Ace Hardware:</strong> Retail, good for small projects</li>
+                            <li><strong>Handyman/Wilcon:</strong> Wide selection, retail prices</li>
+                            <li><strong>Authorized Dealers:</strong> ABB, Schneider showrooms</li>
+                            <li><strong>Online:</strong> Lazada/Shopee (check seller ratings)</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Pro tip: Bumili ng bulk para sa discount. Build relationship with suppliers.</p>
+                </div>
+            </div>
+            
+            <!-- Conversion Tables Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Wire Gauge Conversion</h3>
+                    <p>AWG to mm² at metric sizes:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>AWG</th>
+                            <th>mm²</th>
+                            <th>Max Ampere</th>
+                            <th>Common Use</th>
+                        </tr>
+                        <tr>
+                            <td>18 AWG</td>
+                            <td>0.75mm²</td>
+                            <td>6A</td>
+                            <td>Doorbell, low voltage</td>
+                        </tr>
+                        <tr>
+                            <td>16 AWG</td>
+                            <td>1.0mm²</td>
+                            <td>8A</td>
+                            <td>Extension cords</td>
+                        </tr>
+                        <tr>
+                            <td>14 AWG</td>
+                            <td>1.5mm²</td>
+                            <td>10A</td>
+                            <td>Lights circuit</td>
+                        </tr>
+                        <tr>
+                            <td>12 AWG</td>
+                            <td>2.0mm²</td>
+                            <td>16A</td>
+                            <td>Standard outlets</td>
+                        </tr>
+                        <tr>
+                            <td>10 AWG</td>
+                            <td>3.5mm²</td>
+                            <td>20A</td>
+                            <td>Aircon, washing machine</td>
+                        </tr>
+                        <tr>
+                            <td>8 AWG</td>
+                            <td>5.5mm²</td>
+                            <td>30A</td>
+                            <td>Water heater, dryer</td>
+                        </tr>
+                        <tr>
+                            <td>6 AWG</td>
+                            <td>8.0mm²</td>
+                            <td>40A</td>
+                            <td>Sub-panel feed</td>
+                        </tr>
+                        <tr>
+                            <td>4 AWG</td>
+                            <td>14mm²</td>
+                            <td>55A</td>
+                            <td>Main service</td>
+                        </tr>
+                        <tr>
+                            <td>2 AWG</td>
+                            <td>22mm²</td>
+                            <td>75A</td>
+                            <td>Large service</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Voltage Standards</h3>
+                    <p>Voltage levels sa Pilipinas at ibang bansa:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Location</th>
+                            <th>Voltage</th>
+                            <th>Frequency</th>
+                        </tr>
+                        <tr>
+                            <td>🇵🇭 Philippines</td>
+                            <td>220V</td>
+                            <td>60 Hz</td>
+                        </tr>
+                        <tr>
+                            <td>🇺🇸 USA</td>
+                            <td>120V</td>
+                            <td>60 Hz</td>
+                        </tr>
+                        <tr>
+                            <td>🇯🇵 Japan</td>
+                            <td>100V</td>
+                            <td>50/60 Hz</td>
+                        </tr>
+                        <tr>
+                            <td>🇬🇧 UK/Europe</td>
+                            <td>230V</td>
+                            <td>50 Hz</td>
+                        </tr>
+                        <tr>
+                            <td>🇨🇳 China</td>
+                            <td>220V</td>
+                            <td>50 Hz</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Note: Imported appliances may need transformer or different plug</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Power Conversions</h3>
+                    <p>Quick reference para sa power calculations:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>1 Horsepower (HP)</strong> = 746 Watts = 0.746 kW</li>
+                            <li><strong>1 Kilowatt (kW)</strong> = 1,000 Watts</li>
+                            <li><strong>1 kWh</strong> = 1,000 Watts × 1 hour</li>
+                            <li><strong>1 Ton (AC)</strong> = 3,517 Watts ≈ 4.7 HP</li>
+                            <li><strong>1 BTU/hour</strong> = 0.293 Watts</li>
+                            <li><strong>Watts</strong> = Volts × Amperes (single phase)</li>
+                            <li><strong>Watts</strong> = Volts × Amperes × √3 × PF (three phase)</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Length Conversions</h3>
+                    <p>Metric ↔ Imperial para sa wire lengths:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Metric</th>
+                            <th>=</th>
+                            <th>Imperial</th>
+                        </tr>
+                        <tr>
+                            <td>1 meter</td>
+                            <td>=</td>
+                            <td>3.28 feet</td>
+                        </tr>
+                        <tr>
+                            <td>1 centimeter</td>
+                            <td>=</td>
+                            <td>0.39 inches</td>
+                        </tr>
+                        <tr>
+                            <td>1 inch</td>
+                            <td>=</td>
+                            <td>2.54 cm</td>
+                        </tr>
+                        <tr>
+                            <td>1 foot</td>
+                            <td>=</td>
+                            <td>30.48 cm</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Conduit Size Chart</h3>
+                    <p>Recommended conduit size base sa wire count:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Conduit Size</th>
+                            <th>Max Wires (2.0mm²)</th>
+                            <th>Max Wires (3.5mm²)</th>
+                        </tr>
+                        <tr>
+                            <td>1/2" (16mm)</td>
+                            <td>4 wires</td>
+                            <td>3 wires</td>
+                        </tr>
+                        <tr>
+                            <td>3/4" (20mm)</td>
+                            <td>7 wires</td>
+                            <td>5 wires</td>
+                        </tr>
+                        <tr>
+                            <td>1" (25mm)</td>
+                            <td>12 wires</td>
+                            <td>8 wires</td>
+                        </tr>
+                        <tr>
+                            <td>1-1/4" (32mm)</td>
+                            <td>20 wires</td>
+                            <td>14 wires</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Rule: 40% fill capacity lang para madaling pull ang wires</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Quick Reference - Watts to Amperes</h3>
+                    <p>Common wattages @ 220V:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Watts</th>
+                            <th>Amperes</th>
+                            <th>Breaker</th>
+                        </tr>
+                        <tr>
+                            <td>500W</td>
+                            <td>2.3A</td>
+                            <td>10A</td>
+                        </tr>
+                        <tr>
+                            <td>1,000W</td>
+                            <td>4.5A</td>
+                            <td>10A</td>
+                        </tr>
+                        <tr>
+                            <td>1,500W</td>
+                            <td>6.8A</td>
+                            <td>10A</td>
+                        </tr>
+                        <tr>
+                            <td>2,000W</td>
+                            <td>9.1A</td>
+                            <td>16A</td>
+                        </tr>
+                        <tr>
+                            <td>2,500W</td>
+                            <td>11.4A</td>
+                            <td>16A</td>
+                        </tr>
+                        <tr>
+                            <td>3,000W</td>
+                            <td>13.6A</td>
+                            <td>20A</td>
+                        </tr>
+                        <tr>
+                            <td>3,500W</td>
+                            <td>15.9A</td>
+                            <td>20A</td>
+                        </tr>
+                        <tr>
+                            <td>4,000W</td>
+                            <td>18.2A</td>
+                            <td>20A</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Glossary Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>A - C</h3>
+                    <p><strong>Alternating Current (AC):</strong> Kuryenteng pabago-bago ang daloy - standard sa bahay<br>
+                    <strong>Ampere (A):</strong> Unit ng current/daloy ng kuryente<br>
+                    <strong>Appliance:</strong> Kagamitang naka-plug (ref, TV, etc.)<br>
+                    <strong>Arc Fault:</strong> Spark sa broken wire - fire hazard<br>
+                    <strong>AWG:</strong> American Wire Gauge - wire size system<br>
+                    <strong>Ballast:</strong> Device para sa fluorescent light<br>
+                    <strong>Bonding:</strong> Pag-connect ng metal parts sa ground<br>
+                    <strong>Breaker:</strong> Safety switch na nag-trip pag overload<br>
+                    <strong>Bus Bar:</strong> Metal strip sa breaker box na distribution point<br>
+                    <strong>Circuit:</strong> Complete path ng kuryente (from at back to source)<br>
+                    <strong>Conduit:</strong> Pipe/tubo na daanan ng wires<br>
+                    <strong>Continuity:</strong> Tuloy-tuloy na connection - walang break</p>
+                </div>
+                
+                <div class="card">
+                    <h3>D - G</h3>
+                    <p><strong>Direct Current (DC):</strong> Kuryenteng isang direction lang (battery)<br>
+                    <strong>Duplex Outlet:</strong> Socket na dalawang butas<br>
+                    <strong>ELCB:</strong> Earth Leakage Circuit Breaker - ground fault protection<br>
+                    <strong>Energized:</strong> May kuryente, live<br>
+                    <strong>Fixture:</strong> Permanent na installed appliance (ceiling light)<br>
+                    <strong>Fuse:</strong> Lumang protection device (palitan ng breaker)<br>
+                    <strong>Gang:</strong> Number ng switches/outlets sa isang box<br>
+                    <strong>Ground/Earth:</strong> Safety wire (green/yellow) papunta sa lupa<br>
+                    <strong>Ground Fault:</strong> Kuryenteng pumasok sa ground wire<br>
+                    <strong>GFCI:</strong> Ground Fault Circuit Interrupter - para CR/outdoor</p>
+                </div>
+                
+                <div class="card">
+                    <h3>H - L</h3>
+                    <p><strong>Hot Wire:</strong> Live wire (brown/red) - may kuryente<br>
+                    <strong>Impedance:</strong> Total resistance sa AC circuit<br>
+                    <strong>Insulation:</strong> Plastic coating ng wire para safety<br>
+                    <strong>Junction Box:</strong> Box kung saan nagsasama ang wires<br>
+                    <strong>Kilowatt (kW):</strong> 1,000 watts - unit ng power<br>
+                    <strong>kWh:</strong> Kilowatt-hour - binabayaran sa MERALCO<br>
+                    <strong>Live:</strong> May kuryente, energized<br>
+                    <strong>Load:</strong> Appliance o device na gumagamit ng kuryente<br>
+                    <strong>Lockout/Tagout:</strong> Safety procedure - i-lock ang breaker</p>
+                </div>
+                
+                <div class="card">
+                    <h3>M - P</h3>
+                    <p><strong>Main Breaker:</strong> Pinakamalaking breaker - control ng buong bahay<br>
+                    <strong>MERALCO:</strong> Manila Electric Company - kuryente provider<br>
+                    <strong>Multimeter:</strong> Tool para mag-test ng voltage, current, resistance<br>
+                    <strong>Neutral:</strong> Return wire (blue) - bumabalik sa source<br>
+                    <strong>Ohm (Ω):</strong> Unit ng resistance<br>
+                    <strong>Open Circuit:</strong> Putol ang connection - walang daloy<br>
+                    <strong>Outlet:</strong> Socket, plug receptacle<br>
+                    <strong>Overload:</strong> Sobrang dami ng load - lalampas sa capacity<br>
+                    <strong>Panel Board:</strong> Breaker box, distribution board<br>
+                    <strong>Parallel:</strong> Multiple devices, same voltage, separate paths<br>
+                    <strong>PEC:</strong> Philippine Electrical Code - standard rules<br>
+                    <strong>Polarity:</strong> Positive vs negative, live vs neutral<br>
+                    <strong>Power Factor (PF):</strong> Efficiency rating (0-1)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>R - S</h3>
+                    <p><strong>Receptacle:</strong> Outlet, socket<br>
+                    <strong>Resistance:</strong> Paglaban sa daloy ng kuryente (Ohms)<br>
+                    <strong>RCCB:</strong> Residual Current Circuit Breaker - safety device<br>
+                    <strong>Ring Circuit:</strong> Outlet wiring na bumabalik sa breaker<br>
+                    <strong>Service Entrance:</strong> Point kung saan pumapasok ang main power<br>
+                    <strong>Short Circuit:</strong> Diretso na connection ng live at neutral - dangerous!<br>
+                    <strong>Single Phase:</strong> Standard 220V sa bahay (2-wire)<br>
+                    <strong>Series:</strong> Devices sunod-sunod - iisang path<br>
+                    <strong>Starter:</strong> Small device sa fluorescent light<br>
+                    <strong>Sub-panel:</strong> Additional breaker box, fed from main<br>
+                    <strong>Surge:</strong> Biglang taas ng voltage - harmful sa electronics<br>
+                    <strong>Switch:</strong> On/off control para sa ilaw/device</p>
+                </div>
+                
+                <div class="card">
+                    <h3>T - Z</h3>
+                    <p><strong>Terminal:</strong> Connection point para sa wires<br>
+                    <strong>Three-Phase:</strong> Industrial power (380V-400V)<br>
+                    <strong>Three-Way Switch:</strong> Two-way switch - dalawang location control<br>
+                    <strong>THHN/THW:</strong> Types ng wire insulation<br>
+                    <strong>Toggle:</strong> Standard na on/off switch<br>
+                    <strong>Transformer:</strong> Device na nag-change ng voltage level<br>
+                    <strong>Trip:</strong> Pag-off ng breaker due to problem<br>
+                    <strong>Two-Way Switch:</strong> Switch para control from 2 locations<br>
+                    <strong>UPS:</strong> Uninterruptible Power Supply - backup power<br>
+                    <strong>Volt (V):</strong> Unit ng electrical pressure/potential<br>
+                    <strong>Voltage Drop:</strong> Pagbaba ng voltage sa mahaba/manipis na wire<br>
+                    <strong>Watt (W):</strong> Unit ng power consumption<br>
+                    <strong>Wire Nut:</strong> Connector para sa wire splicing<br>
+                    <strong>Wire Gauge:</strong> Wire size/thickness measurement</p>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Common Pinoy Slang Terms</h3>
+                    <p>Mga term na ginagamit sa field:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>"Mainit"</strong> - Overloaded circuit o outlet</li>
+                            <li><strong>"Trip"</strong> - Breaker na nag-off</li>
+                            <li><strong>"Ground"</strong> - Yung berdeng wire o pag-connect sa lupa</li>
+                            <li><strong>"Dangkal"</strong> - Measurement (~9 inches)</li>
+                            <li><strong>"Kaskas"</strong> - Wire stripping</li>
+                            <li><strong>"Singit"</strong> - Junction box o terminal connection</li>
+                            <li><strong>"Tuwid"</strong> - Direct run ng conduit</li>
+                            <li><strong>"Ikot"</strong> - Wire looping/connection around terminal</li>
+                            <li><strong>"Sikmat"</strong> - Testing for continuity</li>
+                            <li><strong>"Kawad"</strong> - Wire (common term)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Appliances Specifications Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Air Conditioner Requirements</h3>
+                    <p>Electrical specs ng aircon base sa capacity:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Capacity</th>
+                            <th>Watts</th>
+                            <th>Ampere</th>
+                            <th>Wire & Breaker</th>
+                        </tr>
+                        <tr>
+                            <td>0.5 HP</td>
+                            <td>400-500W</td>
+                            <td>2-3A</td>
+                            <td>2.0mm², 10A</td>
+                        </tr>
+                        <tr>
+                            <td>0.75 HP</td>
+                            <td>600-700W</td>
+                            <td>3-4A</td>
+                            <td>2.0mm², 10A</td>
+                        </tr>
+                        <tr>
+                            <td>1.0 HP</td>
+                            <td>800-900W</td>
+                            <td>4-5A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>1.5 HP</td>
+                            <td>1,200-1,400W</td>
+                            <td>6-7A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>2.0 HP</td>
+                            <td>1,600-1,800W</td>
+                            <td>8-9A</td>
+                            <td>3.5mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>2.5 HP</td>
+                            <td>2,000-2,300W</td>
+                            <td>10-11A</td>
+                            <td>3.5mm², 20A</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Note: Inverter type mas mababa ang actual consumption. Startup surge 2-3x higher.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Kitchen Appliances</h3>
+                    <p>Common kitchen equipment electrical specs:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Watts</th>
+                            <th>Ampere</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>Refrigerator</td>
+                            <td>150-300W</td>
+                            <td>1-2A</td>
+                            <td>Dedicated outlet, inverter mas tipid</td>
+                        </tr>
+                        <tr>
+                            <td>Rice Cooker</td>
+                            <td>400-1,000W</td>
+                            <td>2-5A</td>
+                            <td>Pwede shared circuit</td>
+                        </tr>
+                        <tr>
+                            <td>Microwave</td>
+                            <td>800-1,500W</td>
+                            <td>4-7A</td>
+                            <td>Dedicated outlet recommended</td>
+                        </tr>
+                        <tr>
+                            <td>Electric Stove (1 burner)</td>
+                            <td>1,200-1,500W</td>
+                            <td>6-7A</td>
+                            <td>Per burner calculation</td>
+                        </tr>
+                        <tr>
+                            <td>Oven Toaster</td>
+                            <td>800-1,200W</td>
+                            <td>4-6A</td>
+                            <td>Short usage time</td>
+                        </tr>
+                        <tr>
+                            <td>Electric Kettle</td>
+                            <td>1,500-2,000W</td>
+                            <td>7-9A</td>
+                            <td>Short burst, high power</td>
+                        </tr>
+                        <tr>
+                            <td>Blender</td>
+                            <td>300-600W</td>
+                            <td>2-3A</td>
+                            <td>Low power</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Laundry & Cleaning</h3>
+                    <p>Washing machine at related appliances:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Watts</th>
+                            <th>Ampere</th>
+                            <th>Wire & Breaker</th>
+                        </tr>
+                        <tr>
+                            <td>Washing Machine (Top Load)</td>
+                            <td>350-500W</td>
+                            <td>2-3A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>Washing Machine (Front Load)</td>
+                            <td>500-800W</td>
+                            <td>3-4A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>Dryer</td>
+                            <td>2,000-3,000W</td>
+                            <td>10-14A</td>
+                            <td>3.5mm², 20A</td>
+                        </tr>
+                        <tr>
+                            <td>Vacuum Cleaner</td>
+                            <td>500-1,500W</td>
+                            <td>3-7A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>Electric Iron</td>
+                            <td>1,000-1,800W</td>
+                            <td>5-9A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Entertainment & Electronics</h3>
+                    <p>TV, computer, at iba pang gadgets:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Watts</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>LED TV 32"</td>
+                            <td>30-60W</td>
+                            <td>Very low consumption</td>
+                        </tr>
+                        <tr>
+                            <td>LED TV 50-55"</td>
+                            <td>80-150W</td>
+                            <td>Bigger = more power</td>
+                        </tr>
+                        <tr>
+                            <td>Desktop PC</td>
+                            <td>200-500W</td>
+                            <td>Gaming rig higher</td>
+                        </tr>
+                        <tr>
+                            <td>Laptop</td>
+                            <td>30-80W</td>
+                            <td>Energy efficient</td>
+                        </tr>
+                        <tr>
+                            <td>WiFi Router</td>
+                            <td>10-20W</td>
+                            <td>24/7 operation</td>
+                        </tr>
+                        <tr>
+                            <td>Gaming Console</td>
+                            <td>100-200W</td>
+                            <td>PS5/Xbox Series X</td>
+                        </tr>
+                        <tr>
+                            <td>Sound System</td>
+                            <td>50-300W</td>
+                            <td>Depends on wattage rating</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Water Heating & Pumps</h3>
+                    <p>High-power water equipment:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Watts</th>
+                            <th>Ampere</th>
+                            <th>Wire & Breaker</th>
+                        </tr>
+                        <tr>
+                            <td>Instant Water Heater</td>
+                            <td>3,500-6,000W</td>
+                            <td>16-28A</td>
+                            <td>5.5mm², 30A</td>
+                        </tr>
+                        <tr>
+                            <td>Storage Water Heater</td>
+                            <td>1,500-2,500W</td>
+                            <td>7-12A</td>
+                            <td>3.5mm², 20A</td>
+                        </tr>
+                        <tr>
+                            <td>Water Pump 0.5HP</td>
+                            <td>370-450W</td>
+                            <td>2-3A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                        <tr>
+                            <td>Water Pump 1.0HP</td>
+                            <td>746-900W</td>
+                            <td>4-5A</td>
+                            <td>2.0mm², 16A</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Water heater = highest power appliance sa bahay. Always dedicated circuit!</p>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Appliance Installation Tips</h3>
+                    <p>Important reminders para sa installation:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Aircon:</strong> Always grounded outlet. Outdoor-indoor wire: 3-core minimum</li>
+                            <li><strong>Refrigerator:</strong> Dedicated outlet to avoid voltage fluctuations</li>
+                            <li><strong>Washing Machine:</strong> Grounded outlet required, away from water source</li>
+                            <li><strong>Water Heater:</strong> GFCI/RCBO required, metal housing must be grounded</li>
+                            <li><strong>Microwave:</strong> Don't share with ref - motors cause voltage spike</li>
+                            <li><strong>Computer/Electronics:</strong> Use AVR/surge protector</li>
+                            <li><strong>Dryer:</strong> Dedicated 20A circuit, proper ventilation</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inspection Checklist Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Pre-Installation Checklist</h3>
+                    <p>I-check bago magsimula ng trabaho:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>☐ Main breaker location identified and accessible</li>
+                            <li>☐ Load calculation completed and documented</li>
+                            <li>☐ All materials and tools available and inspected</li>
+                            <li>☐ Wire gauge appropriate for the load</li>
+                            <li>☐ Breaker rating matches wire size and load</li>
+                            <li>☐ Conduit size adequate for wire count</li>
+                            <li>☐ Work area clear and safe</li>
+                            <li>☐ Proper lighting for work area</li>
+                            <li>☐ Safety equipment ready (gloves, boots, tester)</li>
+                            <li>☐ Client/homeowner informed of work scope</li>
+                            <li>☐ Emergency contact numbers available</li>
+                            <li>☐ Fire extinguisher nearby (if major work)</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>During Installation Checklist</h3>
+                    <p>Sundin habang nag-install:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>☐ Main breaker turned OFF before starting</li>
+                            <li>☐ Test for voltage - confirm power is OFF</li>
+                            <li>☐ Wires properly color-coded and labeled</li>
+                            <li>☐ All connections tight and secure</li>
+                            <li>☐ No exposed copper beyond terminal</li>
+                            <li>☐ Ground wire connected on all outlets/fixtures</li>
+                            <li>☐ Junction boxes properly covered</li>
+                            <li>☐ Conduits securely mounted and supported</li>
+                            <li>☐ No sharp edges that can damage wire insulation</li>
+                            <li>☐ Proper clearances from water sources</li>
+                            <li>☐ Wire splices done with proper connectors</li>
+                            <li>☐ All electrical tape applied properly</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Post-Installation Checklist</h3>
+                    <p>I-verify bago i-turnover:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>☐ Visual inspection - no loose wires or connections</li>
+                            <li>☐ Continuity test on all circuits</li>
+                            <li>☐ Voltage test - correct voltage present (220V)</li>
+                            <li>☐ Polarity test - live at neutral nasa tamang terminal</li>
+                            <li>☐ Ground continuity verified</li>
+                            <li>☐ All outlets tested with tester or appliance</li>
+                            <li>☐ All switches operate correctly</li>
+                            <li>☐ Breaker trips when tested (intentional short)</li>
+                            <li>☐ No buzzing sounds from outlets/switches</li>
+                            <li>☐ No overheating after 30 mins operation</li>
+                            <li>☐ All cover plates installed and secured</li>
+                            <li>☐ Work area cleaned, debris removed</li>
+                            <li>☐ Client demonstration completed</li>
+                            <li>☐ Breaker labels updated/written clearly</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Safety Inspection Points</h3>
+                    <p>Critical safety items - NEVER skip:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>☐ <strong>Grounding:</strong> All metal parts bonded to ground wire</li>
+                            <li>☐ <strong>GFCI/RCBO:</strong> Installed on bathroom/outdoor circuits</li>
+                            <li>☐ <strong>Arc Fault:</strong> No visible damage to wire insulation</li>
+                            <li>☐ <strong>Overload Protection:</strong> Breaker appropriate for load</li>
+                            <li>☐ <strong>Water Exposure:</strong> Proper clearance from wet areas</li>
+                            <li>☐ <strong>Fire Hazard:</strong> No overloaded circuits or undersized wires</li>
+                            <li>☐ <strong>Child Safety:</strong> Outlets at safe height, covered if needed</li>
+                            <li>☐ <strong>Emergency Access:</strong> Main breaker clearly marked</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Periodic Maintenance Checklist</h3>
+                    <p>Annual or bi-annual inspection:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>☐ Test all breakers - trip and reset smoothly</li>
+                            <li>☐ Inspect outlets for discoloration or damage</li>
+                            <li>☐ Check for warm/hot outlets or switches</li>
+                            <li>☐ Tighten any loose connections</li>
+                            <li>☐ Test GFCI outlets with test button</li>
+                            <li>☐ Inspect visible wiring for damage</li>
+                            <li>☐ Clean breaker panel (power OFF first)</li>
+                            <li>☐ Check ground connections</li>
+                            <li>☐ Look for signs of moisture in panel</li>
+                            <li>☐ Update circuit labels if needed</li>
+                            <li>☐ Test smoke detectors if hardwired</li>
+                            <li>☐ Document any issues found</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Red Flags During Inspection</h3>
+                    <p>Immediate action required kung makita:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>🚨 <strong>Burning smell</strong> - Shut down immediately</li>
+                            <li>🚨 <strong>Discolored/melted outlets</strong> - Replace ASAP</li>
+                            <li>🚨 <strong>Buzzing/crackling sounds</strong> - Loose connection danger</li>
+                            <li>🚨 <strong>Frequent breaker trips</strong> - Investigate root cause</li>
+                            <li>🚨 <strong>Warm breaker handle</strong> - Overload or failing breaker</li>
+                            <li>🚨 <strong>Rust/corrosion in panel</strong> - Water intrusion</li>
+                            <li>🚨 <strong>Exposed/damaged wires</strong> - Fire and shock hazard</li>
+                            <li>🚨 <strong>Tingling from appliances</strong> - Ground fault</li>
+                            <li>🚨 <strong>Flickering lights</strong> - Loose connection or voltage issue</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Client Handover Checklist</h3>
+                    <p>Ano ang i-explain sa client bago umalis:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>☐ Show location of main breaker and how to turn OFF</li>
+                            <li>☐ Explain which breaker controls what (label them)</li>
+                            <li>☐ Demonstrate proper outlet usage</li>
+                            <li>☐ Warn about overloading circuits</li>
+                            <li>☐ Explain GFCI test button (if applicable)</li>
+                            <li>☐ Provide emergency contact number</li>
+                            <li>☐ Give basic troubleshooting tips</li>
+                            <li>☐ Recommend maintenance schedule</li>
+                            <li>☐ Document warranty/guarantee terms</li>
+                            <li>☐ Answer all client questions</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Shortcuts Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Quick Formulas</h3>
+                    <p>Mga mabilisang formulas na dapat kabisado:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Formula</th>
+                            <th>Calculation</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td>Ampere</td>
+                            <td>Watts ÷ 220V</td>
+                            <td>1500W ÷ 220V = 6.8A</td>
+                        </tr>
+                        <tr>
+                            <td>Watts</td>
+                            <td>Volts × Ampere</td>
+                            <td>220V × 10A = 2200W</td>
+                        </tr>
+                        <tr>
+                            <td>kWh</td>
+                            <td>(Watts × Hours) ÷ 1000</td>
+                            <td>(100W × 10hrs) ÷ 1000 = 1kWh</td>
+                        </tr>
+                        <tr>
+                            <td>Voltage Drop</td>
+                            <td>2 × I × L × R</td>
+                            <td>2 × 10A × 20m × 0.0093 = 3.72V</td>
+                        </tr>
+                        <tr>
+                            <td>Wire Size Rule</td>
+                            <td>Breaker × 125%</td>
+                            <td>16A × 1.25 = 20A wire capacity needed</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Quick Load Estimates</h3>
+                    <p>Rough estimates para sa common rooms:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Room Type</th>
+                            <th>Typical Load</th>
+                            <th>Breaker</th>
+                            <th>Wire</th>
+                        </tr>
+                        <tr>
+                            <td>Bedroom</td>
+                            <td>500-1000W</td>
+                            <td>16A</td>
+                            <td>2.0mm²</td>
+                        </tr>
+                        <tr>
+                            <td>Living Room</td>
+                            <td>1000-2000W</td>
+                            <td>16A</td>
+                            <td>2.0mm²</td>
+                        </tr>
+                        <tr>
+                            <td>Kitchen</td>
+                            <td>2000-3000W</td>
+                            <td>20A</td>
+                            <td>3.5mm²</td>
+                        </tr>
+                        <tr>
+                            <td>Bathroom</td>
+                            <td>500-1000W</td>
+                            <td>16A+GFCI</td>
+                            <td>2.0mm²</td>
+                        </tr>
+                        <tr>
+                            <td>Sala (w/ Aircon)</td>
+                            <td>1500-2500W</td>
+                            <td>20A</td>
+                            <td>3.5mm²</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Wire Ampacity Quick Reference</h3>
+                    <p>Maximum safe current per wire size:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Wire Size</th>
+                            <th>Max Ampere</th>
+                            <th>Max Watts @ 220V</th>
+                        </tr>
+                        <tr>
+                            <td>1.5mm²</td>
+                            <td>10A</td>
+                            <td>2,200W</td>
+                        </tr>
+                        <tr>
+                            <td>2.0mm²</td>
+                            <td>16A</td>
+                            <td>3,520W</td>
+                        </tr>
+                        <tr>
+                            <td>3.5mm²</td>
+                            <td>20A</td>
+                            <td>4,400W</td>
+                        </tr>
+                        <tr>
+                            <td>5.5mm²</td>
+                            <td>30A</td>
+                            <td>6,600W</td>
+                        </tr>
+                        <tr>
+                            <td>8.0mm²</td>
+                            <td>40A</td>
+                            <td>8,800W</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Safety rule: Use only 80% of max capacity for continuous loads</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Installation Time Estimates</h3>
+                    <p>Average time para sa common jobs (single electrician):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Job</th>
+                            <th>Time</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>Replace Outlet</td>
+                            <td>15-30 min</td>
+                            <td>Simple replacement</td>
+                        </tr>
+                        <tr>
+                            <td>Add New Outlet</td>
+                            <td>1-2 hours</td>
+                            <td>With conduit run</td>
+                        </tr>
+                        <tr>
+                            <td>Install Ceiling Light</td>
+                            <td>30-60 min</td>
+                            <td>Existing wiring</td>
+                        </tr>
+                        <tr>
+                            <td>Replace Breaker</td>
+                            <td>30-45 min</td>
+                            <td>Single breaker</td>
+                        </tr>
+                        <tr>
+                            <td>Aircon Circuit</td>
+                            <td>2-4 hours</td>
+                            <td>Dedicated line from panel</td>
+                        </tr>
+                        <tr>
+                            <td>Room Wiring (Complete)</td>
+                            <td>1-2 days</td>
+                            <td>4 outlets, 3 lights, 1 switch</td>
+                        </tr>
+                        <tr>
+                            <td>Panel Upgrade</td>
+                            <td>4-8 hours</td>
+                            <td>Complete replacement</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Common Material Quantities</h3>
+                    <p>Typical materials per room/job:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>1 Outlet Installation:</strong> 1 outlet, 1 gang box, 3-5m wire, 2 screws, tape</li>
+                            <li><strong>1 Light + Switch:</strong> 1 fixture, 1 switch, 1 gang box, 5-8m wire</li>
+                            <li><strong>Standard Bedroom:</strong> 2 outlets, 1 light, 1 switch, 15-20m wire, 3 gang boxes</li>
+                            <li><strong>Living Room:</strong> 4 outlets, 2 lights, 2 switches, 25-35m wire</li>
+                            <li><strong>Kitchen:</strong> 4 outlets, 2 lights, dedicated circuits, 30-40m wire</li>
+                            <li><strong>Aircon Circuit:</strong> 1 breaker, 1 outlet, 10-20m 3.5mm² wire</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Troubleshooting Decision Tree</h3>
+                    <p><strong>Problem: Walang Kuryente</strong></p>
+                    <div class="steps">
+                        <ol>
+                            <li>Check main breaker → OFF? I-on lang</li>
+                            <li>Main ON pero walang kuryente → Check MERALCO (buong area ba?)</li>
+                            <li>Sa inyo lang → Check individual breakers</li>
+                            <li>Breaker ON pero walang kuryente → Bad breaker, palitan</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:12px;"><strong>Problem: Nag-trip ang Breaker</strong></p>
+                    <div class="steps">
+                        <ol>
+                            <li>I-unplug lahat → Try i-on breaker</li>
+                            <li>Nag-trip agad → Short circuit sa wiring</li>
+                            <li>Hindi nag-trip → Mag-plug isa-isa, identify which appliance</li>
+                            <li>Laging nag-trip → Overload, need higher rating or less load</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Money-Saving Tips</h3>
+                    <p>Para sa electricians at homeowners:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Buy in bulk:</strong> 10-20% discount pag maraming binili</li>
+                            <li><strong>Plan ahead:</strong> Isang byahe sa Raon, save gas/time</li>
+                            <li><strong>Reuse old materials:</strong> Gang boxes, conduits kung maganda pa</li>
+                            <li><strong>LED lights:</strong> Mas mahal initially pero 5-10 years bago palitan</li>
+                            <li><strong>Inverter appliances:</strong> 30-50% savings sa electric bill</li>
+                            <li><strong>Proper wire sizing:</strong> Avoid voltage drop = less wasted electricity</li>
+                            <li><strong>Maintenance:</strong> Prevents expensive emergency repairs</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Electrical Symbols Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Basic Wiring Symbols</h3>
+                    <p>Standard symbols used sa electrical plans:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Meaning</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>⊕</td>
+                            <td>Ceiling Light</td>
+                            <td>Outlet sa kisame para sa ilaw</td>
+                        </tr>
+                        <tr>
+                            <td>⊗</td>
+                            <td>Wall Light</td>
+                            <td>Light fixture sa pader</td>
+                        </tr>
+                        <tr>
+                            <td>S</td>
+                            <td>Switch</td>
+                            <td>Single pole switch</td>
+                        </tr>
+                        <tr>
+                            <td>S₃</td>
+                            <td>3-Way Switch</td>
+                            <td>Two-way switch (2 locations)</td>
+                        </tr>
+                        <tr>
+                            <td>S₄</td>
+                            <td>4-Way Switch</td>
+                            <td>Intermediate switch (3+ locations)</td>
+                        </tr>
+                        <tr>
+                            <td>⏚</td>
+                            <td>Ground</td>
+                            <td>Ground/earth connection</td>
+                        </tr>
+                        <tr>
+                            <td>◯</td>
+                            <td>Junction Box</td>
+                            <td>Wire connection point</td>
+                        </tr>
+                        <tr>
+                            <td>⬚</td>
+                            <td>Outlet</td>
+                            <td>Duplex convenience outlet</td>
+                        </tr>
+                        <tr>
+                            <td>⬚ ⏚</td>
+                            <td>Grounded Outlet</td>
+                            <td>Outlet with ground pin</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Panel & Distribution Symbols</h3>
+                    <p>Symbols para sa breaker at distribution:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Meaning</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>▭</td>
+                            <td>Panel Board</td>
+                            <td>Main breaker box</td>
+                        </tr>
+                        <tr>
+                            <td>⧈</td>
+                            <td>Circuit Breaker</td>
+                            <td>Overcurrent protection</td>
+                        </tr>
+                        <tr>
+                            <td>⚡</td>
+                            <td>Transformer</td>
+                            <td>Voltage converter</td>
+                        </tr>
+                        <tr>
+                            <td>M</td>
+                            <td>Motor</td>
+                            <td>Electric motor (pump, fan)</td>
+                        </tr>
+                        <tr>
+                            <td>―●―</td>
+                            <td>Fuse</td>
+                            <td>Old-style protection</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Line Types sa Plans</h3>
+                    <p>Iba't ibang line representations:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Line Type</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>―――――</td>
+                            <td>Solid Line: Wire run sa ceiling</td>
+                        </tr>
+                        <tr>
+                            <td>― ― ― ―</td>
+                            <td>Dashed Line: Wire run sa wall/floor</td>
+                        </tr>
+                        <tr>
+                            <td>―·―·―·―</td>
+                            <td>Dash-Dot: Underground conduit</td>
+                        </tr>
+                        <tr>
+                            <td>═════</td>
+                            <td>Double Line: Main feeder</td>
+                        </tr>
+                        <tr>
+                            <td>━━━━━</td>
+                            <td>Thick Line: Service entrance</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Specialized Equipment Symbols</h3>
+                    <p>Special appliances at equipment:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Equipment</th>
+                        </tr>
+                        <tr>
+                            <td>🔲 WP</td>
+                            <td>Weatherproof Outlet (outdoor)</td>
+                        </tr>
+                        <tr>
+                            <td>🔲 GFCI</td>
+                            <td>GFCI Outlet (bathroom/kitchen)</td>
+                        </tr>
+                        <tr>
+                            <td>⊕ F</td>
+                            <td>Ceiling Fan</td>
+                        </tr>
+                        <tr>
+                            <td>⊕ FL</td>
+                            <td>Fluorescent Light</td>
+                        </tr>
+                        <tr>
+                            <td>⊕ EXIT</td>
+                            <td>Emergency Exit Light</td>
+                        </tr>
+                        <tr>
+                            <td>🔔</td>
+                            <td>Doorbell/Buzzer</td>
+                        </tr>
+                        <tr>
+                            <td>📞</td>
+                            <td>Telephone Outlet</td>
+                        </tr>
+                        <tr>
+                            <td>📺</td>
+                            <td>TV/Cable Outlet</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Wire Color Codes (Standard)</h3>
+                    <p>Color meanings sa wiring:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Color</th>
+                            <th>Function</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td style="background:#8B4513; color:white;">Brown/Red</td>
+                            <td>Live/Hot</td>
+                            <td>Active wire - DANGEROUS</td>
+                        </tr>
+                        <tr>
+                            <td style="background:#0000FF; color:white;">Blue</td>
+                            <td>Neutral</td>
+                            <td>Return path</td>
+                        </tr>
+                        <tr>
+                            <td style="background:#90EE90;">Green/Yellow</td>
+                            <td>Ground/Earth</td>
+                            <td>Safety wire</td>
+                        </tr>
+                        <tr>
+                            <td style="background:#000000; color:white;">Black</td>
+                            <td>Live (old)</td>
+                            <td>Used in older installations</td>
+                        </tr>
+                        <tr>
+                            <td style="background:#FFFFFF;">White</td>
+                            <td>Neutral (US)</td>
+                            <td>American standard</td>
+                        </tr>
+                        <tr>
+                            <td style="background:#FFA500;">Orange</td>
+                            <td>Switched Live</td>
+                            <td>From switch to load</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">⚠️ ALWAYS TEST - Hindi lahat ng installer sumusunod sa standard colors!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Breaker Labels Standard</h3>
+                    <p>Proper way to label breakers sa panel:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Format:</strong> [Location] - [Purpose] - [Rating]</li>
+                            <li><strong>Example 1:</strong> "SALA - Outlets - 16A"</li>
+                            <li><strong>Example 2:</strong> "Master BR - Aircon - 20A"</li>
+                            <li><strong>Example 3:</strong> "Kitchen - Ref - 16A Dedicated"</li>
+                            <li><strong>Example 4:</strong> "All Bedrooms - Lights - 10A"</li>
+                            <li><strong>Example 5:</strong> "CR - Outlets - 16A GFCI"</li>
+                            <li><strong>Use permanent marker</strong> or printed labels</li>
+                            <li><strong>Update labels</strong> when circuits change</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Plan Reading Tips</h3>
+                    <p>Para maintindihan ang electrical plans:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Scale:</strong> Check scale ng drawing (1:50, 1:100)</li>
+                            <li><strong>Legend:</strong> Always refer to symbol legend</li>
+                            <li><strong>North Arrow:</strong> Orientation ng building</li>
+                            <li><strong>Wire Count:</strong> Slashes sa line = number of wires</li>
+                            <li><strong>Heights:</strong> AFF = Above Finished Floor (measurement)</li>
+                            <li><strong>Dashed Lines:</strong> Hidden/concealed wiring</li>
+                            <li><strong>Notes:</strong> Read all notes and specifications</li>
+                            <li><strong>Revisions:</strong> Check revision date and number</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Q: Pwede ba mag-DIY ng electrical work?</h3>
+                    <p><strong>A:</strong> Depende sa work. Simple outlet/switch replacement OK for experienced homeowners. Pero breaker work, panel upgrades, o new circuits - dapat licensed electrician. May permit requirements din ang city/municipality para sa major work. Safety first!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Bakit nag-iinit ang outlet ko?</h3>
+                    <p><strong>A:</strong> May 3 common reasons:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Loose connection</strong> - Most common. Patayin breaker, i-tighten ang terminals</li>
+                            <li><strong>Overloaded</strong> - Sobrang daming appliances. Bawasan o separate circuit</li>
+                            <li><strong>Worn out outlet</strong> - Palitan na kung luma na at loose na ang grip</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;">⚠️ Huwag ignore ang mainit na outlet - fire hazard yan!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Gaano kadalas dapat magpa-check ng electrical?</h3>
+                    <p><strong>A:</strong> Recommended schedule:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>New house:</strong> Every 5 years</li>
+                            <li><strong>10+ years old:</strong> Every 2-3 years</li>
+                            <li><strong>20+ years old:</strong> Yearly inspection</li>
+                            <li><strong>After major renovation:</strong> Immediate inspection</li>
+                            <li><strong>Before buying house:</strong> Pre-purchase inspection</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Kailangan ko ba ng licensed electrician?</h3>
+                    <p><strong>A:</strong> Kailangan ng licensed electrician para sa:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Lahat ng work na kailangan ng building permit</li>
+                            <li>Service entrance o main panel work</li>
+                            <li>New construction wiring</li>
+                            <li>Commercial/industrial installations</li>
+                            <li>Kapag required ng insurance o bank (home loan)</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;">DIY OK lang sa minor repairs kung experienced ka at alam mo ang ginagawa.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Magkano bayad sa electrician?</h3>
+                    <p><strong>A:</strong> Typical rates sa Metro Manila (2024):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Type</th>
+                            <th>Rate</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>Helper</td>
+                            <td>₱500-800/day</td>
+                            <td>Assistant, no license</td>
+                        </tr>
+                        <tr>
+                            <td>Skilled Worker</td>
+                            <td>₱800-1,200/day</td>
+                            <td>Experienced, no license</td>
+                        </tr>
+                        <tr>
+                            <td>Licensed Electrician</td>
+                            <td>₱1,200-2,000/day</td>
+                            <td>With PRC license</td>
+                        </tr>
+                        <tr>
+                            <td>Master Electrician</td>
+                            <td>₱2,000-3,500/day</td>
+                            <td>Highly experienced + license</td>
+                        </tr>
+                        <tr>
+                            <td>Project Rate</td>
+                            <td>Varies</td>
+                            <td>Per outlet/circuit pricing</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Rates higher sa Makati/BGC. Add 30-50% for emergency/night work.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Ano mas matipid - LED o CFL bulbs?</h3>
+                    <p><strong>A:</strong> LED mas matipid at mas sulit:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Type</th>
+                            <th>Watts</th>
+                            <th>Lifespan</th>
+                            <th>Cost</th>
+                        </tr>
+                        <tr>
+                            <td>Incandescent</td>
+                            <td>60W</td>
+                            <td>1,000 hrs</td>
+                            <td>₱15-30</td>
+                        </tr>
+                        <tr>
+                            <td>CFL</td>
+                            <td>15W</td>
+                            <td>8,000 hrs</td>
+                            <td>₱80-150</td>
+                        </tr>
+                        <tr>
+                            <td>LED</td>
+                            <td>9W</td>
+                            <td>25,000 hrs</td>
+                            <td>₱100-250</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px;">LED = Best choice! 85% less energy, 25x longer life vs incandescent.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Safe ba ang extension cord for aircon?</h3>
+                    <p><strong>A:</strong> Generally HINDI recommended! Dapat dedicated outlet ang aircon. Kung kailangan talaga ng extension:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Heavy-duty extension lang (3.5mm² wire minimum)</li>
+                            <li>As short as possible (1-2 meters max)</li>
+                            <li>Walang ibang naka-plug sa extension</li>
+                            <li>Check regularly kung nag-iinit</li>
+                            <li>Temporary solution lang - install proper outlet ASAP</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;">⚠️ Regular extension cords = FIRE HAZARD para sa aircon!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Pwede bang i-upgrade lang ang wire, di na palitan ang breaker?</h3>
+                    <p><strong>A:</strong> Pwede, pero dapat backwards compatible:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>OK:</strong> 16A breaker + upgrade to 3.5mm² wire (mas safe pa)</li>
+                            <li><strong>NOT OK:</strong> Upgrade to 30A breaker + keep 2.0mm² wire (FIRE HAZARD!)</li>
+                            <li><strong>Rule:</strong> Wire capacity dapat equal or higher than breaker rating</li>
+                            <li><strong>Best practice:</strong> Upgrade both wire AND breaker kung need higher capacity</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Normal ba na kumukurap ang ilaw pag nag-start ang aircon?</h3>
+                    <p><strong>A:</strong> Slight kurap OK lang (startup surge ng aircon), pero kung:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Madalas/matagal kumurap:</strong> Undersized wire or loose connection</li>
+                            <li><strong>Ibang appliances affected:</strong> Shared circuit - need dedicated line</li>
+                            <li><strong>Sobrang laki ng voltage drop:</strong> Mahaba ang wire run or manipis ang wire</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;"><strong>Solution:</strong> Install dedicated circuit for aircon with proper wire size.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Ano ang inverter sa aircon/ref? Mas mahal ba kuryente?</h3>
+                    <p><strong>A:</strong> Inverter = MORE EFFICIENT, LESS electricity bill!</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Regular (non-inverter):</strong> On/off operation, full power palagi</li>
+                            <li><strong>Inverter:</strong> Variable speed, adjusts power based on need</li>
+                            <li><strong>Savings:</strong> 30-50% less electricity vs non-inverter</li>
+                            <li><strong>Initial cost:</strong> Mas mahal ang unit, pero savings recover cost in 2-3 years</li>
+                            <li><strong>Noise:</strong> Mas tahimik ang inverter units</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Q: Natamaan ako ng kuryente pero di naman malakas, OK lang ba?</h3>
+                    <p><strong>A:</strong> HINDI OK! Even mild shock is dangerous:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>Kahit maliit na shock = sign ng problem (exposed wire, grounding issue)</li>
+                            <li>Next time baka mas malakas, baka sa puso dumaan</li>
+                            <li>Magpa-check AGAD sa doctor kung may pain, irregular heartbeat, burns</li>
+                            <li>AYUSIN ang source ng shock - huwag gamiting ulit hanggang ayos</li>
+                            <li>Any electrical shock = medical emergency, kahit "mild" lang ang feeling</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Q: Gaano karaming outlet pwede sa isang circuit?</h3>
+                    <p><strong>A:</strong> Walang fixed number, based sa total load:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Rule of thumb:</strong> 8-10 outlets max per 16A circuit</li>
+                            <li><strong>Pero:</strong> Depende sa gagamiting appliances</li>
+                            <li><strong>Example:</strong> 10 LED lights = OK (100W total)</li>
+                            <li><strong>Example:</strong> 2 rice cookers = OVERLOAD (2000W total)</li>
+                            <li><strong>Formula:</strong> Total watts ÷ 220V < Breaker rating × 0.8</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;">Better: Limit by room function, not by count.</p>
+                </div>
+            </div>
+            
+            <!-- PEC Codes Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Philippine Electrical Code (PEC) Basics</h3>
+                    <p>Important code requirements na dapat sundin:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>PEC 2017:</strong> Current version ng Philippine Electrical Code</li>
+                            <li>Based on US National Electrical Code (NEC) pero adapted for PH</li>
+                            <li>Required compliance para sa building permits</li>
+                            <li>Enforced by local government at IEMELCO</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Outlet Height Requirements (PEC)</h3>
+                    <p>Standard heights from finished floor:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Location</th>
+                            <th>Height</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>Standard Outlet</td>
+                            <td>300mm (12")</td>
+                            <td>From finished floor</td>
+                        </tr>
+                        <tr>
+                            <td>Kitchen Counter</td>
+                            <td>1,100mm (43")</td>
+                            <td>Above counter</td>
+                        </tr>
+                        <tr>
+                            <td>Bathroom Outlet</td>
+                            <td>1,200mm (48")</td>
+                            <td>Must be GFCI protected</td>
+                        </tr>
+                        <tr>
+                            <td>Switch</td>
+                            <td>1,200mm (48")</td>
+                            <td>Standard switch height</td>
+                        </tr>
+                        <tr>
+                            <td>Aircon Outlet</td>
+                            <td>2,000mm+ (79"+)</td>
+                            <td>Near ceiling for split-type</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Clearance Requirements</h3>
+                    <p>Minimum distances para sa safety:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Item</th>
+                            <th>Clearance</th>
+                            <th>From</th>
+                        </tr>
+                        <tr>
+                            <td>Outlet from sink</td>
+                            <td>600mm (24")</td>
+                            <td>Edge of sink</td>
+                        </tr>
+                        <tr>
+                            <td>Outlet from stove</td>
+                            <td>600mm (24")</td>
+                            <td>Edge of stove</td>
+                        </tr>
+                        <tr>
+                            <td>Panel access</td>
+                            <td>900mm (36")</td>
+                            <td>Front of panel</td>
+                        </tr>
+                        <tr>
+                            <td>Overhead clearance</td>
+                            <td>2,000mm (79")</td>
+                            <td>Finished floor</td>
+                        </tr>
+                        <tr>
+                            <td>From water pipes</td>
+                            <td>150mm (6")</td>
+                            <td>Minimum separation</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>GFCI/RCBO Requirements</h3>
+                    <p>Kung saan required ang ground fault protection:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Bathrooms:</strong> All outlets within 1.8m of water source</li>
+                            <li><strong>Kitchen:</strong> Counter outlets within 1.8m of sink</li>
+                            <li><strong>Outdoor:</strong> All exterior outlets</li>
+                            <li><strong>Laundry:</strong> Near washing machine area</li>
+                            <li><strong>Garage:</strong> All readily accessible outlets</li>
+                            <li><strong>Pool/Jacuzzi:</strong> All circuits within 6m of water</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Grounding Requirements</h3>
+                    <p>PEC requirements para sa ground system:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Ground rod:</strong> Minimum 8mm diameter × 2.4m length</li>
+                            <li><strong>Depth:</strong> Driven full length into earth</li>
+                            <li><strong>Resistance:</strong> Max 25 ohms ground resistance</li>
+                            <li><strong>Multiple rods:</strong> If single rod exceeds 25 ohms, install 2nd rod (1.8m apart)</li>
+                            <li><strong>Ground wire:</strong> Minimum 5.5mm² (8 AWG) to ground rod</li>
+                            <li><strong>Bonding:</strong> All metal parts bonded to ground</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Circuit Requirements - Residential</h3>
+                    <p>Standard requirements para sa bahay:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Circuit Type</th>
+                            <th>Requirement</th>
+                        </tr>
+                        <tr>
+                            <td>General Lighting</td>
+                            <td>Minimum 2 circuits per dwelling</td>
+                        </tr>
+                        <tr>
+                            <td>Small Appliances</td>
+                            <td>Minimum 2 circuits (20A) for kitchen</td>
+                        </tr>
+                        <tr>
+                            <td>Refrigerator</td>
+                            <td>Dedicated circuit recommended</td>
+                        </tr>
+                        <tr>
+                            <td>Aircon</td>
+                            <td>Dedicated circuit required (each unit)</td>
+                        </tr>
+                        <tr>
+                            <td>Water Heater</td>
+                            <td>Dedicated circuit required</td>
+                        </tr>
+                        <tr>
+                            <td>Laundry</td>
+                            <td>Dedicated 20A circuit</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Wire Installation Standards</h3>
+                    <p>Code requirements para sa wire installation:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Conduit fill:</strong> Max 40% fill capacity (para madali i-pull)</li>
+                            <li><strong>Support spacing:</strong> Conduit supports every 1m</li>
+                            <li><strong>Wire colors:</strong> Must follow standard color coding</li>
+                            <li><strong>Splicing:</strong> Only allowed inside junction boxes</li>
+                            <li><strong>Box fill:</strong> Adequate box size based on wire count</li>
+                            <li><strong>Stapling:</strong> NM cable within 300mm of boxes</li>
+                            <li><strong>Bend radius:</strong> Minimum 6× wire diameter</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Common Code Violations</h3>
+                    <p>Mga madalas na violation na dapat iwasan:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>❌ <strong>No ground wire</strong> - Required sa lahat ng outlets/fixtures</li>
+                            <li>❌ <strong>Undersized wire</strong> - Wire too small for breaker rating</li>
+                            <li>❌ <strong>Overloaded circuits</strong> - Too many loads on single circuit</li>
+                            <li>❌ <strong>Uncovered junction boxes</strong> - Must have covers</li>
+                            <li>❌ <strong>Wrong outlet in bathroom</strong> - Must be GFCI protected</li>
+                            <li>❌ <strong>Panel obstruction</strong> - Need 900mm clearance</li>
+                            <li>❌ <strong>No wire connectors</strong> - Wire splicing with tape only</li>
+                            <li>❌ <strong>Missing breaker labels</strong> - Must be clearly marked</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Permit Requirements</h3>
+                    <p>Kailan kailangan ng electrical permit:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>New construction:</strong> All electrical work needs permit</li>
+                            <li><strong>Major renovation:</strong> Adding circuits, panel upgrades</li>
+                            <li><strong>Service upgrade:</strong> Increasing service entrance capacity</li>
+                            <li><strong>Commercial work:</strong> All electrical installations</li>
+                            <li><strong>NOT required:</strong> Simple outlet/switch replacement</li>
+                            <li><strong>NOT required:</strong> Bulb replacement, fixture repair</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Check with local building office - requirements vary by city.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Inspection Process</h3>
+                    <p>Steps sa electrical inspection:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Apply for permit</strong> at local building office</li>
+                            <li><strong>Submit plans</strong> - electrical layout, load calculations</li>
+                            <li><strong>Pay fees</strong> - based on scope of work</li>
+                            <li><strong>Rough-in inspection</strong> - Before covering wires/conduits</li>
+                            <li><strong>Final inspection</strong> - After installation complete</li>
+                            <li><strong>Certificate of Compliance</strong> - If approved</li>
+                            <li><strong>MERALCO connection</strong> - Need approved permit for service</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Energy Saving Tips Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Top 10 Energy Saving Tips</h3>
+                    <p>Simple ways to reduce electricity bill:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Switch to LED bulbs</strong> - 75-80% less energy vs incandescent, lasts 25x longer</li>
+                            <li><strong>Unplug unused appliances</strong> - Phantom load costs ₱200-500/month</li>
+                            <li><strong>Set aircon to 24-26°C</strong> - Each degree lower = 5-10% more cost</li>
+                            <li><strong>Clean aircon filters monthly</strong> - Dirty filter = 15% more consumption</li>
+                            <li><strong>Use inverter appliances</strong> - 30-50% savings vs non-inverter</li>
+                            <li><strong>Air dry clothes</strong> - Dryer is one of highest consumers</li>
+                            <li><strong>Full loads only</strong> - Washing machine/dishwasher at full capacity</li>
+                            <li><strong>Cook with lids</strong> - Boils faster, uses less electricity</li>
+                            <li><strong>Regular maintenance</strong> - Well-maintained = efficient operation</li>
+                            <li><strong>Time-of-use awareness</strong> - Some MERALCO plans cheaper during off-peak</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Appliance Phantom Load</h3>
+                    <p>Mga appliances na gumagamit ng kuryente kahit "OFF":</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Standby Watts</th>
+                            <th>Monthly Cost @ ₱11.50/kWh</th>
+                        </tr>
+                        <tr>
+                            <td>TV (LED)</td>
+                            <td>1-5W</td>
+                            <td>₱8-41</td>
+                        </tr>
+                        <tr>
+                            <td>Cable Box</td>
+                            <td>15-30W</td>
+                            <td>₱124-248</td>
+                        </tr>
+                        <tr>
+                            <td>Desktop PC</td>
+                            <td>5-15W</td>
+                            <td>₱41-124</td>
+                        </tr>
+                        <tr>
+                            <td>Laptop Charger</td>
+                            <td>2-5W</td>
+                            <td>₱17-41</td>
+                        </tr>
+                        <tr>
+                            <td>Phone Charger</td>
+                            <td>0.5-2W</td>
+                            <td>₱4-17</td>
+                        </tr>
+                        <tr>
+                            <td>Microwave</td>
+                            <td>3-8W</td>
+                            <td>₱25-66</td>
+                        </tr>
+                        <tr>
+                            <td>Coffee Maker</td>
+                            <td>2-5W</td>
+                            <td>₱17-41</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px;"><strong>Solution:</strong> Use power strips, unplug or switch off when not in use!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Aircon Energy Saving Guide</h3>
+                    <p>Aircon = biggest electricity consumer sa bahay. Maximize efficiency:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Right size matters:</strong> 1 HP per 16-20 sqm. Oversized = waste</li>
+                            <li><strong>Temperature:</strong> 24-25°C is comfortable. 22°C o mas mababa = sayang</li>
+                            <li><strong>Timer function:</strong> Set auto-off 2-3 hours bago gumising</li>
+                            <li><strong>Clean monthly:</strong> Filters, coils - dirty = 15-20% more consumption</li>
+                            <li><strong>Seal the room:</strong> Close doors/windows. Cold air escape = tumaas bill</li>
+                            <li><strong>Curtains/blinds:</strong> Block direct sunlight = less load sa aircon</li>
+                            <li><strong>Location:</strong> Outdoor unit sa shaded area, good ventilation</li>
+                            <li><strong>Service yearly:</strong> Professional cleaning + freon check</li>
+                            <li><strong>Inverter upgrade:</strong> 40-60% savings vs old non-inverter</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Refrigerator Efficiency Tips</h3>
+                    <p>Ref runs 24/7 - small changes = big savings:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Temperature setting:</strong> 3-5°C for ref, -18°C for freezer. Colder = waste</li>
+                            <li><strong>Location:</strong> Away from stove, direct sunlight. Need ventilation space</li>
+                            <li><strong>Don't overload:</strong> Air needs to circulate inside</li>
+                            <li><strong>Check door seals:</strong> Damaged seal = cold air leak = higher bill</li>
+                            <li><strong>Cool food first:</strong> Huwag maglagay ng mainit na ulam directly</li>
+                            <li><strong>Defrost regularly:</strong> Ice buildup = inefficient cooling</li>
+                            <li><strong>Keep it full:</strong> Empty ref works harder. Use water bottles as filler</li>
+                            <li><strong>Clean coils:</strong> Yearly cleaning ng back coils</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Lighting Optimization</h3>
+                    <p>Smart lighting = lower bill + better quality:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Savings</th>
+                            <th>Implementation</th>
+                        </tr>
+                        <tr>
+                            <td>LED Conversion</td>
+                            <td>75-80%</td>
+                            <td>Replace all bulbs gradually</td>
+                        </tr>
+                        <tr>
+                            <td>Natural Light</td>
+                            <td>50-70%</td>
+                            <td>Open curtains, maximize windows</td>
+                        </tr>
+                        <tr>
+                            <td>Task Lighting</td>
+                            <td>30-50%</td>
+                            <td>Light only work area, not whole room</td>
+                        </tr>
+                        <tr>
+                            <td>Motion Sensors</td>
+                            <td>30-40%</td>
+                            <td>Install in hallways, bathrooms</td>
+                        </tr>
+                        <tr>
+                            <td>Dimmer Switches</td>
+                            <td>10-20%</td>
+                            <td>Adjust brightness as needed</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Cooking & Kitchen Efficiency</h3>
+                    <p>Kitchen appliances consume a lot - use wisely:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Match pot to burner:</strong> Small pot on big burner = wasted heat</li>
+                            <li><strong>Use lids:</strong> Boils 2-3x faster, saves 50-70% energy</li>
+                            <li><strong>Pressure cooker:</strong> 70% less cooking time vs regular pot</li>
+                            <li><strong>Microwave vs oven:</strong> Microwave uses 50% less energy</li>
+                            <li><strong>Kettle vs stove:</strong> Electric kettle more efficient for boiling water</li>
+                            <li><strong>Rice cooker timing:</strong> Cook for multiple meals, reheat is cheaper</li>
+                            <li><strong>Thaw first:</strong> Frozen food takes more energy to cook</li>
+                            <li><strong>Batch cooking:</strong> Cook multiple dishes at once</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Energy Vampires - Top Offenders</h3>
+                    <p>Appliances na dapat i-unplug when not in use:</p>
+                    <div class="steps">
+                        <ol>
+                            <li>🧛 <strong>Cable/Satellite Box:</strong> 15-30W standby - unplug overnight</li>
+                            <li>🧛 <strong>Gaming Consoles:</strong> 10-25W standby - switch off completely</li>
+                            <li>🧛 <strong>Desktop PC:</strong> 5-15W standby - use power strip, switch off</li>
+                            <li>🧛 <strong>Printer:</strong> 5-10W standby - only plug when needed</li>
+                            <li>🧛 <strong>Sound System:</strong> 5-15W standby - unplug or use switch</li>
+                            <li>🧛 <strong>Chargers:</strong> All chargers - unplug when done charging</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;">💡 Tip: Use smart plugs or power strips with switches!</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Monthly Bill Reduction Plan</h3>
+                    <p>Step-by-step plan to cut ₱1,000+ from bill:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Month 1:</strong> Replace all bulbs with LED (₱200-300 savings/month)</li>
+                            <li><strong>Month 2:</strong> Install power strips, eliminate phantom loads (₱150-250 savings)</li>
+                            <li><strong>Month 3:</strong> Optimize aircon usage - 24-25°C, timer, maintenance (₱300-500 savings)</li>
+                            <li><strong>Month 4:</strong> Implement all appliance efficiency tips (₱200-300 savings)</li>
+                            <li><strong>Long-term:</strong> Save for inverter appliance upgrades (₱500-1000 savings/month)</li>
+                        </ol>
+                    </div>
+                    <p style="margin-top:8px;"><strong>Total potential savings: ₱850-1,350/month = ₱10,000-16,000/year!</strong></p>
+                </div>
+            </div>
+            
+            <!-- Common Jobs Pricing Section -->
+            <div class="section">
+                <div class="card">
+                    <h3>Standard Installation Rates</h3>
+                    <p>Typical pricing sa Metro Manila (labor + materials):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Job Type</th>
+                            <th>Labor</th>
+                            <th>Materials</th>
+                            <th>Total Est.</th>
+                        </tr>
+                        <tr>
+                            <td>Add Single Outlet</td>
+                            <td>₱300-500</td>
+                            <td>₱100-200</td>
+                            <td>₱400-700</td>
+                        </tr>
+                        <tr>
+                            <td>Replace Outlet/Switch</td>
+                            <td>₱150-300</td>
+                            <td>₱50-150</td>
+                            <td>₱200-450</td>
+                        </tr>
+                        <tr>
+                            <td>Install Ceiling Light</td>
+                            <td>₱300-600</td>
+                            <td>₱200-1,000</td>
+                            <td>₱500-1,600</td>
+                        </tr>
+                        <tr>
+                            <td>Add Light + Switch</td>
+                            <td>₱500-800</td>
+                            <td>₱300-600</td>
+                            <td>₱800-1,400</td>
+                        </tr>
+                        <tr>
+                            <td>Replace Breaker</td>
+                            <td>₱300-600</td>
+                            <td>₱100-300</td>
+                            <td>₱400-900</td>
+                        </tr>
+                        <tr>
+                            <td>Aircon Circuit (Dedicated)</td>
+                            <td>₱1,500-3,000</td>
+                            <td>₱800-1,500</td>
+                            <td>₱2,300-4,500</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Room Wiring Packages</h3>
+                    <p>Complete wiring for different room types:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Room Type</th>
+                            <th>Inclusions</th>
+                            <th>Price Range</th>
+                        </tr>
+                        <tr>
+                            <td>Small Bedroom</td>
+                            <td>2 outlets, 1 light, 1 switch</td>
+                            <td>₱3,000-5,000</td>
+                        </tr>
+                        <tr>
+                            <td>Master Bedroom</td>
+                            <td>4 outlets, 2 lights, 2 switches</td>
+                            <td>₱5,000-8,000</td>
+                        </tr>
+                        <tr>
+                            <td>Living Room</td>
+                            <td>4 outlets, 2-3 lights, switches</td>
+                            <td>₱6,000-10,000</td>
+                        </tr>
+                        <tr>
+                            <td>Kitchen</td>
+                            <td>4-6 outlets, 2 lights, dedicated circuits</td>
+                            <td>₱8,000-15,000</td>
+                        </tr>
+                        <tr>
+                            <td>Bathroom</td>
+                            <td>1 GFCI outlet, 1-2 lights, exhaust</td>
+                            <td>₱3,500-6,000</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Prices include basic materials. Premium fixtures/switches cost extra.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Major Projects Pricing</h3>
+                    <p>Bigger electrical jobs:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Project</th>
+                            <th>Description</th>
+                            <th>Price Range</th>
+                        </tr>
+                        <tr>
+                            <td>Panel Upgrade</td>
+                            <td>Replace old panel, 8-12 circuits</td>
+                            <td>₱15,000-35,000</td>
+                        </tr>
+                        <tr>
+                            <td>Service Upgrade</td>
+                            <td>Increase main service capacity</td>
+                            <td>₱25,000-60,000</td>
+                        </tr>
+                        <tr>
+                            <td>Complete House Rewire</td>
+                            <td>Small house (50-80 sqm)</td>
+                            <td>₱80,000-150,000</td>
+                        </tr>
+                        <tr>
+                            <td>Complete House Rewire</td>
+                            <td>Medium house (100-150 sqm)</td>
+                            <td>₱150,000-300,000</td>
+                        </tr>
+                        <tr>
+                            <td>Generator Transfer Switch</td>
+                            <td>Install + wiring</td>
+                            <td>₱8,000-20,000</td>
+                        </tr>
+                        <tr>
+                            <td>Solar Panel Wiring</td>
+                            <td>Residential system</td>
+                            <td>₱20,000-80,000</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Per-Point Pricing Model</h3>
+                    <p>Alternative pricing: per outlet/switch/light (common sa contractors):</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Item</th>
+                            <th>Per Point Price</th>
+                            <th>Notes</th>
+                        </tr>
+                        <tr>
+                            <td>Standard Outlet</td>
+                            <td>₱400-700</td>
+                            <td>Labor + basic materials</td>
+                        </tr>
+                        <tr>
+                            <td>Grounded Outlet</td>
+                            <td>₱500-800</td>
+                            <td>With ground wire run</td>
+                        </tr>
+                        <tr>
+                            <td>GFCI Outlet</td>
+                            <td>₱800-1,200</td>
+                            <td>Special outlet included</td>
+                        </tr>
+                        <tr>
+                            <td>Light Point</td>
+                            <td>₱300-600</td>
+                            <td>Wiring only, no fixture</td>
+                        </tr>
+                        <tr>
+                            <td>Switch Point</td>
+                            <td>₱200-400</td>
+                            <td>Single switch</td>
+                        </tr>
+                        <tr>
+                            <td>Two-Way Switch</td>
+                            <td>₱400-700</td>
+                            <td>Per location</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Hourly Rate Guide</h3>
+                    <p>When charging by the hour:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Skill Level</th>
+                            <th>Hourly Rate</th>
+                            <th>When to Use</th>
+                        </tr>
+                        <tr>
+                            <td>Helper</td>
+                            <td>₱80-120/hr</td>
+                            <td>Simple tasks, labor</td>
+                        </tr>
+                        <tr>
+                            <td>Skilled Worker</td>
+                            <td>₱120-180/hr</td>
+                            <td>Standard installations</td>
+                        </tr>
+                        <tr>
+                            <td>Licensed Electrician</td>
+                            <td>₱200-300/hr</td>
+                            <td>Complex work, troubleshooting</td>
+                        </tr>
+                        <tr>
+                            <td>Emergency/After Hours</td>
+                            <td>₱300-500/hr</td>
+                            <td>Nights, weekends, holidays</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top:8px; font-size:11px; color:#666;">Note: 4-hour minimum common sa Metro Manila. Travel time may be charged.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Material Cost Estimation</h3>
+                    <p>Quick estimate ng materials para sa quotation:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Basic Outlet:</strong> ₱50 outlet + ₱15 gang box + ₱30-50 wire (5m) = ₱95-115</li>
+                            <li><strong>Light + Switch:</strong> ₱200-500 fixture + ₱30 switch + ₱15 box + ₱50-80 wire = ₱295-625</li>
+                            <li><strong>Breaker:</strong> ₱100-200 breaker + ₱20-30 accessories = ₱120-230</li>
+                            <li><strong>Aircon Circuit:</strong> ₱200 breaker + ₱80 outlet + ₱400-600 wire (3.5mm², 20m) = ₱680-880</li>
+                            <li><strong>Markup:</strong> Usually 20-40% sa materials para sa profit + contingency</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card warning">
+                    <h3>Quotation Tips for Electricians</h3>
+                    <p>How to create accurate quotations:</p>
+                    <div class="steps">
+                        <ol>
+                            <li><strong>Site visit:</strong> Always inspect first before quoting</li>
+                            <li><strong>Itemize everything:</strong> Labor, materials, consumables separately</li>
+                            <li><strong>Include contingency:</strong> 10-15% for unforeseen issues</li>
+                            <li><strong>Payment terms:</strong> Typical - 30% down, 40% halfway, 30% completion</li>
+                            <li><strong>Warranty:</strong> State warranty period (usually 90 days for workmanship)</li>
+                            <li><strong>Exclusions:</strong> List what's NOT included (painting, wall patching, etc.)</li>
+                            <li><strong>Timeline:</strong> Give realistic completion date</li>
+                            <li><strong>Permit costs:</strong> Separate line item kung sino magbabayad</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Common Add-Ons & Extras</h3>
+                    <p>Additional charges na dapat i-discuss:</p>
+                    <table class="price-table">
+                        <tr>
+                            <th>Extra Service</th>
+                            <th>Typical Cost</th>
+                        </tr>
+                        <tr>
+                            <td>Wall Chasing (per meter)</td>
+                            <td>₱100-200/m</td>
+                        </tr>
+                        <tr>
+                            <td>Concrete Drilling</td>
+                            <td>₱50-100/hole</td>
+                        </tr>
+                        <tr>
+                            <td>Access Difficult Areas</td>
+                            <td>+20-50%</td>
+                        </tr>
+                        <tr>
+                            <td>Urgent/Rush Job</td>
+                            <td>+30-50%</td>
+                        </tr>
+                        <tr>
+                            <td>After Hours Work</td>
+                            <td>+50-100%</td>
+                        </tr>
+                        <tr>
+                            <td>Permit Processing</td>
+                            <td>₱1,000-5,000</td>
+                        </tr>
+                        <tr>
+                            <td>Testing & Certification</td>
+                            <td>₱500-2,000</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+        
+        function showSection(index) {
+            sections.forEach(section => section.classList.remove('active'));
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            
+            sections[index].classList.add('active');
+            navBtns[index].classList.add('active');
+            
+            document.querySelector('.content').scrollTop = 0;
+        }
+        
+        // Calculator Functions
+        function calculateAmpere() {
+            const watts = parseFloat(document.getElementById('watts').value);
+            const voltage = parseFloat(document.getElementById('voltage').value) || 220;
+            
+            if (!watts || watts <= 0) {
+                document.getElementById('ampResult').innerHTML = '⚠️ Please enter valid watts';
+                return;
+            }
+            
+            const ampere = (watts / voltage).toFixed(2);
+            const recommendedBreaker = Math.ceil(ampere * 1.25 / 5) * 5; // 125% rule, round up to nearest 5A
+            
+            document.getElementById('ampResult').innerHTML = 
+                `✓ Ampere: <strong>${ampere}A</strong><br>` +
+                `✓ Recommended Breaker: <strong>${recommendedBreaker}A</strong>`;
+        }
+        
+        function calculateWireSize() {
+            const ampLoad = parseFloat(document.getElementById('ampLoad').value);
+            const wireLength = parseFloat(document.getElementById('wireLength').value);
+            
+            if (!ampLoad || !wireLength || ampLoad <= 0 || wireLength <= 0) {
+                document.getElementById('wireResult').innerHTML = '⚠️ Please enter valid values';
+                return;
+            }
+            
+            let wireSize, wireType, maxLength;
+            
+            if (ampLoad <= 10) {
+                wireSize = '1.5mm²';
+                wireType = '14 AWG';
+                maxLength = 30;
+            } else if (ampLoad <= 16) {
+                wireSize = '2.0mm²';
+                wireType = '12 AWG';
+                maxLength = 40;
+            } else if (ampLoad <= 20) {
+                wireSize = '3.5mm²';
+                wireType = '10 AWG';
+                maxLength = 60;
+            } else if (ampLoad <= 30) {
+                wireSize = '5.5mm²';
+                wireType = '8 AWG';
+                maxLength = 80;
+            } else {
+                wireSize = '8.0mm² or larger';
+                wireType = '6 AWG+';
+                maxLength = 100;
+            }
+            
+            const warning = wireLength > maxLength ? 
+                '<br>⚠️ Distance is long, consider larger wire to reduce voltage drop' : '';
+            
+            document.getElementById('wireResult').innerHTML = 
+                `✓ Recommended: <strong>${wireSize}</strong> (${wireType})<br>` +
+                `✓ Good for up to: <strong>${maxLength}m</strong>` + warning;
+        }
+        
+        function calculateVoltageDrop() {
+            const current = parseFloat(document.getElementById('current').value);
+            const distance = parseFloat(document.getElementById('distance').value);
+            const wireSize = parseFloat(document.getElementById('wireSize').value);
+            
+            if (!current || !distance || current <= 0 || distance <= 0) {
+                document.getElementById('dropResult').innerHTML = '⚠️ Please enter valid values';
+                return;
+            }
+            
+            // Resistance values (ohms per meter at 75°C)
+            const resistanceMap = {
+                1.5: 0.0124,
+                2.0: 0.0093,
+                3.5: 0.0053,
+                5.5: 0.0034,
+                8.0: 0.0024
+            };
+            
+            const resistance = resistanceMap[wireSize];
+            const voltageDrop = 2 * current * distance * resistance; // 2x for both live and neutral
+            const dropPercent = (voltageDrop / 220 * 100).toFixed(2);
+            
+            let status = '';
+            if (dropPercent < 2) {
+                status = '✓ OK - Acceptable voltage drop';
+            } else if (dropPercent < 5) {
+                status = '⚠️ WARNING - High voltage drop, consider larger wire';
+            } else {
+                status = '❌ TOO HIGH - Use larger wire size!';
+            }
+            
+            document.getElementById('dropResult').innerHTML = 
+                `Voltage Drop: <strong>${voltageDrop.toFixed(2)}V</strong> (${dropPercent}%)<br>${status}`;
+        }
+        
+        function calculateBreaker() {
+            const totalWatts = parseFloat(document.getElementById('totalWatts').value);
+            
+            if (!totalWatts || totalWatts <= 0) {
+                document.getElementById('breakerResult').innerHTML = '⚠️ Please enter valid watts';
+                return;
+            }
+            
+            const ampere = totalWatts / 220;
+            const continuousLoad = ampere * 1.25; // 125% rule for continuous loads
+            const recommendedBreaker = Math.ceil(continuousLoad / 5) * 5; // Round up to nearest 5A
+            
+            let wireSize;
+            if (recommendedBreaker <= 10) wireSize = '1.5mm²';
+            else if (recommendedBreaker <= 16) wireSize = '2.0mm²';
+            else if (recommendedBreaker <= 20) wireSize = '3.5mm²';
+            else if (recommendedBreaker <= 30) wireSize = '5.5mm²';
+            else wireSize = '8.0mm²+';
+            
+            document.getElementById('breakerResult').innerHTML = 
+                `✓ Load: <strong>${ampere.toFixed(2)}A</strong><br>` +
+                `✓ Recommended Breaker: <strong>${recommendedBreaker}A</strong><br>` +
+                `✓ Minimum Wire: <strong>${wireSize}</strong>`;
+        }
+        
+        function calculateCost() {
+            const watts = parseFloat(document.getElementById('appWatts').value);
+            const hours = parseFloat(document.getElementById('hoursDay').value);
+            const rate = parseFloat(document.getElementById('rateKwh').value);
+            
+            if (!watts || !hours || !rate || watts <= 0 || hours <= 0 || rate <= 0) {
+                document.getElementById('costResult').innerHTML = '⚠️ Please enter valid values';
+                return;
+            }
+            
+            const kw = watts / 1000;
+            const dailyKwh = kw * hours;
+            const monthlyKwh = dailyKwh * 30;
+            const monthlyCost = monthlyKwh * rate;
+            const yearlyCost = monthlyCost * 12;
+            
+            document.getElementById('costResult').innerHTML = 
+                `Daily: <strong>${dailyKwh.toFixed(2)} kWh</strong> = ₱${(dailyKwh * rate).toFixed(2)}<br>` +
+                `Monthly: <strong>${monthlyKwh.toFixed(2)} kWh</strong> = ₱<strong>${monthlyCost.toFixed(2)}</strong><br>` +
+                `Yearly: ₱${yearlyCost.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
